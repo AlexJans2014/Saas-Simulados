@@ -306,7 +306,7 @@ async function assinar(p){
  try{const r=await API({url:"/api/checkout",m:"POST",b:{plano:p}});location.href=r.url}catch(e){aviso(e.message,true)}}
 function aviso(t,bad){const a=$("aviso");a.style.display="block";a.style.borderColor=bad?"var(--bad)":"var(--green)";a.textContent=t;a.scrollIntoView({block:"center"})}
 async function boot(){
- if(tk()){try{user=await API({url:"/api/eu"});sub=await API({url:"/api/assinatura"})}catch(e){setTk("");user=null;sub=null}}
+ if(tk()){try{user=await API({url:"/api/eu"});try{localStorage.setItem("sim.nome",JSON.stringify({t:tk(),n:user.nome.split(" ")[0]}))}catch(e){}sub=await API({url:"/api/assinatura"})}catch(e){setTk("");user=null;sub=null}}
  nav();
  if(sub&&sub.ativa){aviso("Assinatura ativa: plano "+sub.plano+(sub.fim?" até "+new Date(sub.fim+"Z").toLocaleDateString("pt-BR"):" (vitalício)")+".")}}
 

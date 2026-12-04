@@ -5,50 +5,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulados Cebraspe – Legislativo e Tribunal de Justiça</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f2044'/%3E%3Crect x='14' y='10' width='34' height='43' rx='5' fill='%23fff'/%3E%3Ccircle cx='45' cy='45' r='14' fill='%2316a34a' stroke='%230f2044' stroke-width='3.5'/%3E%3Cpath d='M38.5 45.5l4.5 4.5 8.5-9.5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14213d;--paper:#f2f4f7;--card:#fff;--line:#d5dae2;--ok:#0f6b4f;--okbg:#e3f3ec;--bad:#a8261b;--badbg:#fbe9e7;--acc:#1d3f8a;--mut:#5b6678}
+:root{--ink:#0f2044;--paper:#f4f6fb;--card:#fff;--line:#dde3f0;--ok:#15803d;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--acc:#16a34a;--mut:#5b6785;--navy:#0f2044;--navy2:#1a3366;--soft:#eef2fa}
+@media(prefers-color-scheme:dark){:root{--ink:#eef2fb;--paper:#0a1429;--card:#121f3d;--line:#243357;--ok:#4ade80;--okbg:#0f3a24;--bad:#f87171;--badbg:#3f1517;--mut:#9aa8c9;--soft:#1a2a4d}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Public Sans',system-ui,sans-serif}
-header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px 20px}
-header b{font:600 20px Literata,Georgia,serif;margin-right:auto;cursor:pointer}
-nav{display:flex;flex-wrap:wrap;gap:4px}
-nav button{background:none;border:0;color:#c9d3ea;padding:8px 12px;border-radius:6px;font:inherit;cursor:pointer}
-nav button:hover,nav button.on{background:#26365e;color:#fff}
-main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-h1,h2{font-family:Literata,Georgia,serif;line-height:1.25;margin:.2em 0 .5em}
-h1{font-size:28px}h2{font-size:20px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 20px Fraunces,Georgia,serif;cursor:pointer}
+.logo em{font-style:normal;color:#4ade80}
+#usr{font-size:14px;color:#c4cee6}
+#usr span{background:#1a3366;padding:5px 12px;border-radius:99px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+nav button{background:none;border:0;color:#c4cee6;padding:8px 14px;border-radius:8px;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+nav button:hover{background:#1a3366;color:#fff}
+nav button.on{background:var(--acc);color:#fff}
+header #usr button{background:transparent;border:1px solid #2f4478;color:#fff;border-radius:8px;padding:5px 12px;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:28px 18px 72px}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:.2em 0 .5em}
+h1{font-size:clamp(26px,4vw,34px)}h2{font-size:21px;margin-top:1.4em}
 .mut{color:var(--mut);font-size:14px;margin:.2em 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
-.q{font:400 18px/1.6 Literata,Georgia,serif;margin:.4em 0 .8em}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:8px}
-button:hover{border-color:var(--acc)}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 2px rgba(15,32,68,.04)}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:8px}
+.hero h1{margin-top:0;color:#fff}.hero p{color:#c4cee6;margin:0 0 14px;max-width:56ch}
+.hero .chk{color:#fff;background:#1a3366;display:inline-flex;padding:9px 14px;border-radius:10px}
+.q{font:500 17px/1.65 Figtree,sans-serif;margin:.4em 0 .9em}
+button{font:600 15px Figtree,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;border-radius:9px;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--navy2)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri:hover{background:#15803d;border-color:#15803d}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ce{display:flex;gap:10px;flex-wrap:wrap}
-.ce button{min-width:110px;font-weight:600}
-.ce .sel{border-color:var(--acc);background:#e8eefc}
-.ce .ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ce button{min-width:130px;padding:12px 18px;border:2px solid var(--line)}
+.ce .sel{border-color:var(--navy2);background:var(--soft)}
+.ce .ok{background:var(--okbg);border-color:var(--acc);color:var(--ok)}
 .ce .bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.fb{margin:.8em 0 0;padding:10px 12px;border-radius:8px;background:#eef1f6;font-size:15px}
+.fb{margin:.9em 0 0;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px}
 .okt{background:var(--okbg)}.badt{background:var(--badbg)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--paper);padding:8px 0;z-index:2}
-.clock{font:600 20px Literata,serif;font-variant-numeric:tabular-nums}
-.big{font:600 36px Literata,serif;margin:.1em 0}.big small{font:400 15px 'Public Sans',sans-serif;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;position:sticky;top:58px;background:var(--paper);padding:10px 0 8px;z-index:2}
+.bar h2{margin:0;font-size:18px}
+.prog{flex-basis:100%;height:6px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.clock{font:700 20px Fraunces,serif;font-variant-numeric:tabular-nums;background:var(--navy);color:#fff;padding:4px 14px;border-radius:99px}
+.big{font:700 38px Fraunces,Georgia,serif;margin:.1em 0;color:var(--acc)}.big small{font:400 15px Figtree,sans-serif;color:var(--mut)}
 label{display:block;font-size:14px;color:var(--mut);margin:10px 0}
-input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);background:#fff}
-textarea{min-height:300px;font:400 17px/1.7 Literata,Georgia,serif}
-.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.chk input{width:auto;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-summary{cursor:pointer;font-weight:600}.sub{padding:10px 0;border-top:1px solid var(--line)}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:var(--card)}
+textarea{min-height:300px;font:400 16px/1.7 Figtree,sans-serif;background:var(--card)}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.chk input{width:auto;margin:0;accent-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700}.sub{padding:12px 0;border-top:1px solid var(--line)}
+a{color:var(--navy2)}@media(prefers-color-scheme:dark){a{color:#86efac}}
+code{background:var(--soft);padding:2px 6px;border-radius:6px}
+@media(max-width:560px){.hero{padding:20px}.ce button{flex:1}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.spin{width:36px;height:36px;border:4px solid #2f4478;border-top-color:#4ade80;border-radius:50%;margin:0 auto 18px;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{header,.row,.bar button{display:none}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
-  <b onclick="location.href='/?inicio'" title="Voltar ao início">Simulados Cebraspe</b>
+  <div class="logo" onclick="location.href='/?inicio'" title="Voltar ao início"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1a3366" stroke="#fff" stroke-width="3"/><rect x="14" y="10" width="34" height="43" rx="5" fill="#fff"/><rect x="20" y="19" width="22" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="27" width="15" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="35" width="10" height="3.5" rx="1.75" fill="#0f2044"/><circle cx="45" cy="45" r="14" fill="#16a34a" stroke="#1a3366" stroke-width="3.5"/><path d="M38.5 45.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simulados <em>Cebraspe</em></span></div>
   <div id="usr" style="display:none;gap:10px;align-items:center;color:#c9d3ea"><span id="un"></span><button onclick="logout()" style="padding:6px 12px">Sair</button></div>
   <nav id="nav">
     <button data-v="home">Simulados</button>
@@ -123,9 +142,9 @@ $('#nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
 
 /* ---------- Simulados ---------- */
 function home(){
-  app.innerHTML=`<h1>Simulados</h1>
-  <p class=mut>Itens Certo/Errado no estilo Cebraspe: cada item errado anula um certo; em branco vale zero.</p>
-  <label class=chk><input type=checkbox id=imm> Correção rápida: mostra o gabarito assim que você responde</label>
+  app.innerHTML=`<div class=hero><h1>Escolha seu simulado</h1>
+  <p>Itens Certo ou Errado no estilo Cebraspe: cada item errado anula um certo, e em branco vale zero.</p>
+  <label class=chk style="margin:0"><input type=checkbox id=imm> Correção rápida: mostra o gabarito assim que você responde</label></div>
   ${GRUPOS.map(g=>secao(g,1)).join('')}${importadas(1)}`;
 }
 function start(id){
@@ -136,7 +155,7 @@ function start(id){
 }
 function runView(){
   const{p,a,imm}=R;
-  app.innerHTML=`<div class=bar><h2>${esc(p.nome)}</h2><span id=clock class=clock>${fmt(Date.now()-R.t0)}</span></div>`+
+  app.innerHTML=`<div class=bar><h2>${esc(p.nome)}</h2><span id=clock class=clock>${fmt(Date.now()-R.t0)}</span><div class=prog><i style="width:${a.filter(Boolean).length/p.q.length*100}%"></i></div></div>`+
   p.q.map((q,i)=>{
     const r=a[i],lock=imm&&r;
     return `<section class=card><p class=mut>Item ${i+1}</p><p class=q>${esc(q[0])}</p>
@@ -247,7 +266,15 @@ function delP(i){if(confirm('Excluir esta prova?')){S.custom.splice(i,1);save();
 
 // Sem login, em vez da landing antiga do auth.js, volta para a página inicial nova.
 landing=function(){location.replace('/')};
-boot();
+if(typeof boot!=='function'){
+  app.innerHTML='<section class=card><h2>Não foi possível carregar o sistema</h2><p>O arquivo auth.js não foi encontrado. Ele precisa estar na mesma pasta do app.html.</p></section>';
+}else{
+  let nm='';try{const o=JSON.parse(localStorage.getItem('sim.nome')||'{}');if(o.t&&o.t===localStorage.getItem('sim.token'))nm=o.n||''}catch(e){}
+  $('#nav').style.display='none';$('#usr').style.display='none';
+  app.innerHTML=`<div class=hero style="text-align:center;padding:52px 24px"><div class=spin></div><h1>Olá${nm?', '+esc(nm):''}! Seja bem-vindo.</h1><p style="margin:0 auto">Estamos preparando tudo para você…</p><p id=slow style="margin:12px auto 0;font-size:14px"></p></div>`;
+  setTimeout(()=>{const e=$('#slow');if(e)e.textContent='O servidor está acordando e pode levar alguns segundos. Já já abre.'},6000);
+  boot().then(()=>{const n=$('#un').textContent,t=localStorage.getItem('sim.token');if(n&&t)try{localStorage.setItem('sim.nome',JSON.stringify({t,n}))}catch(e){}});
+}
 </script>
 </body>
 </html>
