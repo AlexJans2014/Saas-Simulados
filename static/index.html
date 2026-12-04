@@ -257,8 +257,8 @@ $("tr").onclick=()=>{ta.value="";clearInterval(timer);timer=null;$("tm").textCon
 // ===== Conta, login e planos =====
 const API=p=>fetch(p.url,{method:p.m||"GET",headers:{"Content-Type":"application/json",...(tk()?{Authorization:"Bearer "+tk()}:{})},body:p.b?JSON.stringify(p.b):undefined})
  .then(async r=>{let j={};try{j=await r.json()}catch(e){}if(!r.ok){const d=j.detail;throw new Error(typeof d==="string"?d:"Confira os dados e tente de novo.")}return j});
-function tk(){try{return localStorage.getItem("token")||""}catch(e){return ""}}
-function setTk(t){try{t?localStorage.setItem("token",t):localStorage.removeItem("token")}catch(e){}}
+function tk(){try{return localStorage.getItem("sim.token")||""}catch(e){return ""}}
+function setTk(t){try{t?localStorage.setItem("sim.token",t):localStorage.removeItem("sim.token")}catch(e){}}
 let user=null,sub=null,view="login",wantPlan=null,resetTk=null;
 const dlg=$("dlg");
 const V={
@@ -279,7 +279,7 @@ $("fm").onsubmit=async e=>{e.preventDefault();const er=$("er"),go=$("go");er.sty
  try{
   if(view==="login"||view==="cadastro"){
    const r=await API({url:"/api/"+view,m:"POST",b:view==="login"?{email,senha}:{nome:$("iN").value,email,senha}});
-   setTk(r.token);dlg.close();await boot();if(wantPlan){const p=wantPlan;wantPlan=null;assinar(p)}
+   setTk(r.token);dlg.close();await boot();if(!wantPlan){location.href="/app.html";return}if(wantPlan){const p=wantPlan;wantPlan=null;assinar(p)}
   }else if(view==="esqueci"){
    await API({url:"/api/esqueci",m:"POST",b:{email}});er.style.color="var(--green)";er.textContent="Se o e-mail estiver cadastrado, o link foi enviado."
   }else{
@@ -289,8 +289,8 @@ $("fm").onsubmit=async e=>{e.preventDefault();const er=$("er"),go=$("go");er.sty
  go.disabled=false};
 function nav(){const n=$("navauth"),h=$("heroCta");
  if(user){n.innerHTML='<span style="font-size:14px">Olá, '+esc(user.nome.split(" ")[0])+'</span><button class="btn sm" id="sair">Sair</button>';
-  $("sair").onclick=()=>{setTk("");user=null;sub=null;boot()};
-  h.innerHTML='<a class="btn g" href="#planos">'+(sub&&sub.ativa?"Minha assinatura":"Ver planos")+'</a>';
+  $("sair").insertAdjacentHTML("beforebegin",'<a class="btn sm n" href="/app.html">Abrir simulados</a>');$("sair").onclick=()=>{setTk("");try{localStorage.removeItem("simulados.v1")}catch(e){}user=null;sub=null;boot()};
+  h.innerHTML='<a class="btn g" href="/app.html">Abrir simulados</a>'+(sub&&sub.ativa?'':'<a class="btn n" href="#planos">Ver planos</a>');
   $("finalCta").outerHTML='<a class="btn g" id="finalCta" href="#planos">Ver planos</a>';
  }else{n.innerHTML='<button class="btn sm" data-open="login">Entrar</button><button class="btn g sm" data-open="cadastro">Criar conta grátis</button>';
   h.innerHTML='<button class="btn g" data-open="cadastro">Criar conta grátis</button><button class="btn n" data-open="login">Entrar</button>';
@@ -309,7 +309,9 @@ async function boot(){
  if(tk()){try{user=await API({url:"/api/eu"});sub=await API({url:"/api/assinatura"})}catch(e){setTk("");user=null;sub=null}}
  nav();
  if(sub&&sub.ativa){aviso("Assinatura ativa: plano "+sub.plano+(sub.fim?" até "+new Date(sub.fim+"Z").toLocaleDateString("pt-BR"):" (vitalício)")+".")}}
+
 (async()=>{
+ {const q0=new URLSearchParams(location.search);if(q0.get("reset")||q0.get("pagamento")){location.replace("/app.html"+location.search);return}}
  planos();await boot();
  const q=new URLSearchParams(location.search);
  if(q.get("reset")){resetTk=q.get("reset");openD("redefinir")}
