@@ -1,0 +1,72 @@
+window.EXTRA=(window.EXTRA||[]).concat([
+{id:'al3',nome:'Cebraspe – Controle externo e Tribunal de Contas',tipo:'Direito Constitucional',q:[
+["A fiscalização contábil, financeira, orçamentária, operacional e patrimonial da União é exercida pelo Congresso Nacional, mediante controle externo, e pelo sistema de controle interno de cada Poder.","C","CF, art. 70."],
+["O controle externo, a cargo do Congresso Nacional, é exercido com o auxílio do Tribunal de Contas da União.","C","CF, art. 71."],
+["O Tribunal de Contas da União é integrado por nove ministros.","C","CF, art. 73."],
+["Compete ao TCU julgar as contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos.","C","CF, art. 71, II."],
+["O TCU aprecia as contas do presidente da República mediante parecer prévio, a ser elaborado em sessenta dias a contar de seu recebimento.","C","CF, art. 71, I."],
+["Os ministros do TCU têm as mesmas garantias, prerrogativas e impedimentos dos ministros do STJ.","C","CF, art. 73, §3º."]]},
+{id:'al4',nome:'Cebraspe – Orçamento e finanças públicas',tipo:'Direito Financeiro',q:[
+["Leis de iniciativa do Poder Executivo estabelecerão o plano plurianual, as diretrizes orçamentárias e os orçamentos anuais.","C","CF, art. 165."],
+["A lei orçamentária anual compreende o orçamento fiscal, o de investimento das estatais e o da seguridade social.","C","CF, art. 165, §5º."],
+["É vedado o início de programas ou projetos não incluídos na lei orçamentária anual.","C","CF, art. 167, I."],
+["É vedada a vinculação de receita de impostos a órgão, fundo ou despesa, ressalvadas as exceções previstas na Constituição.","C","CF, art. 167, IV."],
+["Os projetos de lei do PPA, das diretrizes orçamentárias e do orçamento anual são apreciados pelas duas Casas do Congresso, na forma do regimento comum.","C","CF, art. 166."],
+["A despesa com pessoal ativo e inativo da União não pode exceder os limites estabelecidos em lei ordinária.","E","CF, art. 169: os limites são fixados em lei complementar."]]},
+{id:'al5',nome:'Cebraspe – Direitos políticos e partidos',tipo:'Direito Constitucional',q:[
+["A soberania popular é exercida pelo sufrágio universal e pelo voto direto e secreto, com valor igual para todos.","C","CF, art. 14, caput."],
+["O voto é facultativo para os analfabetos, os maiores de setenta anos e os maiores de dezesseis e menores de dezoito anos.","C","CF, art. 14, §1º, II."],
+["A idade mínima para ser deputado federal é de vinte e um anos.","C","CF, art. 14, §3º, VI, c."],
+["A idade mínima para ser senador é de trinta e cinco anos.","C","CF, art. 14, §3º, VI, a."],
+["O presidente da República, os governadores e os prefeitos podem ser reeleitos para um único período subsequente.","C","CF, art. 14, §5º."],
+["É vedada a cassação de direitos políticos, cuja perda ou suspensão só ocorre nos casos previstos na Constituição.","C","CF, art. 15."]]},
+{id:'al6',nome:'Cebraspe – Lei de Acesso à Informação (Lei 12.527/2011)',tipo:'Legislação',q:[
+["A Lei de Acesso à Informação aplica-se aos órgãos da administração direta dos Poderes Executivo, Legislativo (incluídos os Tribunais de Contas), Judiciário e ao Ministério Público.","C","Lei 12.527/2011, art. 1º, parágrafo único, I."],
+["O pedido de acesso à informação deve conter a justificativa do interesse do solicitante.","E","Art. 10, §3º: são vedadas exigências relativas aos motivos do pedido."],
+["Não sendo possível o acesso imediato, o órgão deve responder em até vinte dias, prorrogáveis por mais dez mediante justificativa.","C","Art. 11, §§1º e 2º."],
+["O prazo máximo de restrição de acesso à informação ultrassecreta é de vinte e cinco anos.","C","Art. 24, §1º."],
+["O prazo máximo de restrição de acesso à informação secreta é de quinze anos.","C","Art. 24, §1º."],
+["A publicidade é a regra, e o sigilo, a exceção.","C","Art. 3º, I."]]},
+{id:'al7',nome:'Cebraspe – Redação oficial e Língua Portuguesa',tipo:'Língua Portuguesa',q:[
+["O pronome de tratamento “Vossa Excelência” é usado para chefes dos Poderes, ministros e parlamentares.","C","Manual de Redação da Presidência da República."],
+["Nas comunicações oficiais, o fecho “Respeitosamente,” é empregado para autoridades superiores, e “Atenciosamente,”, para as de mesma hierarquia ou inferiores.","C","Manual de Redação da Presidência da República."],
+["O vocativo de ofício dirigido a ministro de Estado é “Senhor Ministro,”.","C","Manual de Redação da Presidência da República."],
+["“Mal” é antônimo de “bem”, e “mau”, de “bom”.","C","Regra de distinção entre os dois pares."],
+["Em “Vossa Excelência está atarefada”, a concordância do adjetivo é feita com o sexo da pessoa a quem se refere o pronome.","C","Os pronomes de tratamento concordam com a pessoa a que se referem."],
+["Está correta a construção “O deputado cujo o projeto foi aprovado discursou”.","E","O pronome “cujo” dispensa o artigo: “cujo projeto”."]]},
+{id:'tj3',nome:'Tribunal de Justiça – Direito Civil: parte geral',tipo:'Direito Civil',q:[
+["A personalidade civil da pessoa começa do nascimento com vida, mas a lei põe a salvo, desde a concepção, os direitos do nascituro.","C","CC, art. 2º."],
+["A menoridade cessa aos dezoito anos completos.","C","CC, art. 5º."],
+["São absolutamente incapazes de exercer pessoalmente os atos da vida civil os menores de dezesseis anos.","C","CC, art. 3º."],
+["A prescrição ocorre em dez anos quando a lei não lhe haja fixado prazo menor.","C","CC, art. 205."],
+["O domicílio da pessoa natural é o lugar onde ela estabelece a sua residência com ânimo definitivo.","C","CC, art. 70."],
+["É anulável, e não nulo, o negócio jurídico celebrado por pessoa absolutamente incapaz.","E","CC, art. 166, I: é nulo."]]},
+{id:'tj4',nome:'Tribunal de Justiça – Direito Civil: obrigações, contratos e família',tipo:'Direito Civil',q:[
+["Os contratantes são obrigados a guardar, na conclusão e na execução do contrato, os princípios de probidade e boa-fé.","C","CC, art. 422."],
+["Considera-se em mora o devedor que não efetuar o pagamento no tempo, lugar e forma que a lei ou a convenção estabelecer.","C","CC, art. 394."],
+["A fiança dar-se-á por escrito e não admite interpretação extensiva.","C","CC, art. 819."],
+["Aquele que, por ato ilícito, causar dano a outrem fica obrigado a repará-lo.","C","CC, art. 927."],
+["A sucessão abre-se no momento da morte, transmitindo-se desde logo a herança aos herdeiros legítimos e testamentários.","C","CC, art. 1.784."],
+["Os maiores de dezesseis anos podem casar com autorização de ambos os pais ou de seus representantes legais.","C","CC, art. 1.517."]]},
+{id:'tj5',nome:'Tribunal de Justiça – Direito Administrativo',tipo:'Direito Administrativo',q:[
+["A Lei 14.133/2021 prevê as modalidades pregão, concorrência, concurso, leilão e diálogo competitivo.","C","Lei 14.133/2021, art. 28."],
+["O pregão é a modalidade obrigatória para a aquisição de bens e serviços comuns.","C","Lei 14.133/2021, art. 29."],
+["O Estado responde objetivamente pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.","C","CF, art. 37, §6º."],
+["A Administração pode anular seus próprios atos quando eivados de vícios que os tornam ilegais.","C","Súmula 473 do STF."],
+["Decai em cinco anos o direito da Administração de anular atos de que decorram efeitos favoráveis aos destinatários, salvo comprovada má-fé.","C","Lei 9.784/1999, art. 54."],
+["Os atos administrativos não gozam de presunção de legitimidade, cabendo à Administração provar sua validade a cada impugnação.","E","Os atos gozam de presunção relativa de legitimidade."]]},
+{id:'tj6',nome:'Tribunal de Justiça – Juizados, ECA e Maria da Penha',tipo:'Legislação Especial',q:[
+["Os juizados especiais orientam-se pelos critérios da oralidade, simplicidade, informalidade, economia processual e celeridade.","C","Lei 9.099/1995, art. 2º."],
+["Considera-se criança a pessoa até doze anos de idade incompletos, e adolescente aquela entre doze e dezoito anos de idade.","C","ECA, art. 2º."],
+["A violência doméstica e familiar contra a mulher constitui uma das formas de violação dos direitos humanos.","C","Lei 11.340/2006, art. 6º."],
+["São infrações de menor potencial ofensivo as contravenções penais e os crimes cuja pena máxima não seja superior a dois anos.","C","Lei 9.099/1995, art. 61."],
+["A sentença do juizado especial exige relatório detalhado, sob pena de nulidade.","E","Lei 9.099/1995, art. 38: o relatório é dispensado."],
+["O Conselho Tutelar é órgão permanente e autônomo, não jurisdicional.","C","ECA, art. 131."]]},
+{id:'tj7',nome:'Tribunal de Justiça – Direito do Consumidor (CDC)',tipo:'Direito do Consumidor',q:[
+["Consumidor é toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final.","C","CDC, art. 2º."],
+["O direito de reclamar por vícios aparentes em produtos duráveis caduca em noventa dias.","C","CDC, art. 26, II."],
+["Prescreve em cinco anos a pretensão à reparação pelos danos causados por fato do produto ou do serviço.","C","CDC, art. 27."],
+["O fornecedor de serviços responde, independentemente de culpa, pelos danos causados por defeitos na prestação do serviço.","C","CDC, art. 14."],
+["É direito básico do consumidor a inversão do ônus da prova a seu favor quando for verossímil a alegação ou ele for hipossuficiente.","C","CDC, art. 6º, VIII."],
+["O consumidor que contrata fora do estabelecimento comercial pode desistir do contrato no prazo de trinta dias.","E","CDC, art. 49: o prazo é de sete dias."]]}
+]);
