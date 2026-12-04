@@ -8,7 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0f2044;--paper:#f4f6fb;--card:#fff;--line:#dde3f0;--ok:#15803d;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--acc:#16a34a;--mut:#5b6785;--navy:#0f2044;--navy2:#1a3366;--soft:#eef2fa}
-@media(prefers-color-scheme:dark){:root{--ink:#eef2fb;--paper:#0a1429;--card:#121f3d;--line:#243357;--ok:#4ade80;--okbg:#0f3a24;--bad:#f87171;--badbg:#3f1517;--mut:#9aa8c9;--soft:#1a2a4d}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef2fb;--paper:#0a1429;--card:#121f3d;--line:#243357;--ok:#4ade80;--okbg:#0f3a24;--bad:#f87171;--badbg:#3f1517;--mut:#9aa8c9;--soft:#1a2a4d}}
+:root[data-theme="dark"]{--ink:#eef2fb;--paper:#0a1429;--card:#121f3d;--line:#243357;--ok:#4ade80;--okbg:#0f3a24;--bad:#f87171;--badbg:#3f1517;--mut:#9aa8c9;--soft:#1a2a4d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
@@ -56,8 +57,24 @@ textarea{min-height:300px;font:400 16px/1.7 Figtree,sans-serif;background:var(--
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 details{border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:700}.sub{padding:12px 0;border-top:1px solid var(--line)}
-a{color:var(--navy2)}@media(prefers-color-scheme:dark){a{color:#86efac}}
+a{color:var(--navy2)}:root[data-theme="dark"] a{color:#86efac}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) a{color:#86efac}}
 code{background:var(--soft);padding:2px 6px;border-radius:6px}
+.sub-st{display:flex;gap:14px;align-items:center;border-radius:14px;padding:16px 20px;margin:10px 0 24px}
+.sub-st.on{background:var(--okbg);border:1px solid var(--acc)}
+.sub-st.off{background:var(--navy);color:#fff}.sub-st.off span{color:#c4cee6}
+.sub-st b{display:block;font-size:17px}
+.sub-st .ic{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 20px 20px}
+.plan.hl{border:2px solid var(--acc);box-shadow:0 8px 24px rgba(22,163,74,.15)}
+.plan h3{font:700 19px Fraunces,Georgia,serif;margin:0}
+.plan .badge{position:absolute;top:-12px;left:16px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px}
+.plan .pr{font:700 clamp(26px,3vw,31px) Fraunces,Georgia,serif;margin:10px 0 0;white-space:nowrap}
+.plan .pr+p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.plan ul{list-style:none;margin:16px 0 20px;padding:0;font-size:14px}
+.plan li{padding:5px 0 5px 24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+.plan button{margin-top:auto;width:100%}
+.nota{color:var(--mut);font-size:13px;margin-top:22px;max-width:70ch}
 @media(max-width:560px){.hero{padding:20px}.ce button{flex:1}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .spin{width:36px;height:36px;border:4px solid #2f4478;border-top-color:#4ade80;border-radius:50%;margin:0 auto 18px;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
@@ -76,6 +93,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px}
     <button data-v="hist">Histórico</button>
     <button data-v="imp">Importar prova</button>
     <button data-v="planos">Assinatura</button>
+    <button data-v="config">Configurações</button>
   </nav>
 </header>
 <main id="app"></main>
@@ -136,7 +154,8 @@ let R=null,tm=null,rt=null;
 function go(v,x){
   clearInterval(tm);clearInterval(rt);
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
-  if(!bloqueia(v))({home,red,gabs,hist,imp,planos,gab:()=>gab(x)})[v]();scrollTo(0,0);
+  if(!bloqueia(v))({home,red,gabs,hist,imp,planos,config,gab:()=>gab(x)})[v]();scrollTo(0,0);
+  const im=$('#imm');if(im&&PREF.imm)im.checked=true;
 }
 $('#nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
 
@@ -263,6 +282,58 @@ function doImp(){
   S.custom.push({id:'c'+Date.now(),nome,tipo:'Prova importada',q});save();imp();
 }
 function delP(i){if(confirm('Excluir esta prova?')){S.custom.splice(i,1);save();imp()}}
+
+
+/* ---------- Preferências, Assinatura e Configurações ---------- */
+const PREF=(()=>{let p={};try{p=JSON.parse(localStorage.getItem('sim.pref')||'{}')}catch(e){}return{tema:'auto',fonte:1,imm:false,...p}})();
+function aplicaPref(){const r=document.documentElement;PREF.tema==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',PREF.tema);$('main').style.zoom=PREF.fonte}
+function setPref(k,v){PREF[k]=v;try{localStorage.setItem('sim.pref',JSON.stringify(PREF))}catch(e){}aplicaPref()}
+aplicaPref();
+const _bq=window.bloqueia;
+window.bloqueia=v=>v==='config'?false:_bq(v);
+window.planos=async function(){
+  let L;try{L=await api('/api/planos')}catch(e){return}
+  const vit=ASS&&!INFO.fim,ret=new URLSearchParams(location.search).get('pagamento');
+  const mensal=(L.find(p=>p.dias===30)||{}).preco;
+  const fim=INFO.fim?new Date(INFO.fim+'Z').toLocaleDateString('pt-BR'):'';
+  const banner=ASS
+    ?`<div class="sub-st on"><div class=ic>✓</div><div><b>${vit?'Acesso vitalício ativo':'Assinatura ativa'}</b><span class=mut>${vit?'Você tem todas as provas liberadas para sempre.':'Acesso liberado até '+fim+'. Renovar soma o novo prazo ao que sobrou.'}</span></div></div>`
+    :`<div class="sub-st off"><div class=ic>★</div><div><b>Você está no plano gratuito</b><span>Assine para liberar as provas completas de 50 questões, os simulados extras, a redação e a importação de provas.</span></div></div>`;
+  const wait=ret&&!ASS?'<section class=card><b>Aguardando a confirmação do pagamento</b><p class=mut>O Pix costuma confirmar em segundos; o boleto pode levar até 3 dias úteis.</p><div class=row><button class=pri onclick="atualizar()">Atualizar status</button></div></section>':'';
+  const cards=L.map(p=>{
+    const pm=p.dias?p.preco/(p.dias/30):0,eco=mensal&&p.dias>30?Math.round((1-pm/mensal)*100):0;
+    return `<div class="plan${p.id==='anual'?' hl':''}">${p.id==='anual'?'<span class=badge>Mais vantajoso</span>':p.dias?'':'<span class=badge>Pague uma vez</span>'}
+    <h3>${esc(p.nome)}</h3><div class=pr>${BRL(p.preco)}</div><p>${p.dias?'pagamento único':'sem mensalidade'}</p>
+    <ul><li>${p.dias?p.dias+' dias de acesso':'Acesso para sempre'}</li>${p.dias>30?`<li>Sai por ${BRL(pm)} ao mês${eco>0?' ('+eco+'% de economia)':''}</li>`:''}<li>Provas completas de 50 questões</li><li>Simulados extras e redação</li><li>Histórico salvo na conta</li></ul>
+    <button class=pri onclick="assinar('${p.id}',this)">${p.dias?(ASS?'Renovar acesso':'Assinar'):'Comprar vitalício'}</button></div>`}).join('');
+  app.innerHTML=`<h1>Assinatura</h1>${banner}${wait}`+(vit?`<details><summary>Ver planos mesmo assim</summary><div class=plans>${cards}</div></details>`:`<div class=plans>${cards}</div>`)
+    +`<p class=nota>O pagamento por Pix, cartão ou boleto é feito no ambiente seguro do Mercado Pago, e os dados do cartão não passam pelo nosso site. Os planos com prazo não renovam sozinhos: ao terminar, você escolhe se quer comprar de novo, e o novo prazo soma ao que restava.</p>`;
+};
+async function config(){
+  app.innerHTML='<h1>Configurações</h1><p class=mut>Carregando…</p>';
+  let u={nome:'',email:''};try{u=await api('/api/eu')}catch(e){}
+  const st=ASS?(INFO.fim?'Ativa até '+new Date(INFO.fim+'Z').toLocaleDateString('pt-BR'):'Acesso vitalício'):'Plano gratuito';
+  const h='style="margin-top:0"',sel=(a,b)=>a==b?'selected':'';
+  app.innerHTML=`<h1>Configurações</h1>
+  <section class=card><h2 ${h}>Minha conta</h2><div class=grid><label>Nome<input value="${esc(u.nome)}" readonly></label><label>E-mail<input value="${esc(u.email)}" readonly></label></div>
+   <div class=row><button id=cfS>Alterar senha por e-mail</button></div><p class=mut id=cfM></p></section>
+  <section class=card><h2 ${h}>Assinatura</h2><p style="margin:0"><b>${st}</b></p><div class=row><button class=pri onclick="go('planos')">${ASS?'Ver planos e renovar':'Ver planos'}</button></div></section>
+  <section class=card><h2 ${h}>Aparência e estudo</h2><div class=grid>
+   <label>Tema<select id=cfT><option value=auto ${sel(PREF.tema,'auto')}>Automático (do aparelho)</option><option value=light ${sel(PREF.tema,'light')}>Claro</option><option value=dark ${sel(PREF.tema,'dark')}>Escuro</option></select></label>
+   <label>Tamanho do texto<select id=cfF><option value=1 ${sel(PREF.fonte,1)}>Normal</option><option value=1.15 ${sel(PREF.fonte,1.15)}>Grande</option><option value=1.3 ${sel(PREF.fonte,1.3)}>Muito grande</option></select></label></div>
+   <label class=chk style="margin-top:14px"><input type=checkbox id=cfI ${PREF.imm?'checked':''}> Começar os simulados com a correção rápida ligada</label>
+   <p class=mut>Essas escolhas ficam salvas neste aparelho.</p></section>
+  <section class=card><h2 ${h}>Seus dados</h2><p class=mut>${S.hist.length} simulados no histórico · ${S.red.length} redações salvas · ${S.custom.length} provas importadas</p>
+   <div class=row><button id=cfX>Baixar meus dados</button><button id=cfH>Apagar histórico</button><button id=cfR>Apagar redações</button></div></section>
+  <section class=card><h2 ${h}>Sessão</h2><p class=mut style="margin-top:0">Sair da conta neste aparelho.</p><button onclick="logout()">Sair da conta</button></section>`;
+  $('#cfS').onclick=async()=>{try{await api('/api/esqueci','POST',{email:u.email});$('#cfM').textContent='Se esse e-mail tiver cadastro, enviamos um link para criar a nova senha. Ele vale por 1 hora.'}catch(e){$('#cfM').textContent=e.message}};
+  $('#cfT').onchange=e=>setPref('tema',e.target.value);
+  $('#cfF').onchange=e=>setPref('fonte',parseFloat(e.target.value));
+  $('#cfI').onchange=e=>setPref('imm',e.target.checked);
+  $('#cfX').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='meus-dados-simulados.json';a.click()};
+  $('#cfH').onclick=()=>{if(confirm('Apagar todo o histórico de simulados? Isso não pode ser desfeito.')){S.hist=[];save();config()}};
+  $('#cfR').onclick=()=>{if(confirm('Apagar todas as redações salvas? Isso não pode ser desfeito.')){S.red=[];save();config()}};
+}
 
 // Sem login, em vez da landing antiga do auth.js, volta para a página inicial nova.
 landing=function(){location.replace('/')};
