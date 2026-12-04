@@ -79,7 +79,7 @@ textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:
 .steps .box{position:relative;padding-top:50px}
 .steps .box:before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center}
 .steps p{margin:0;color:var(--mut);font-size:14px}
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:760px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .plan.hl{border:2px solid var(--green)}
 .price{font:700 34px Fraunces,Georgia,serif;margin:6px 0 12px}
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 18px}
@@ -92,19 +92,30 @@ footer{background:var(--navy);color:#8d9bc0;font-size:13px;text-align:center;pad
 @media(max-width:860px){.hero .wrap,.essay,.panel.on{grid-template-columns:1fr}.stats .grid,.feat,.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}nav a:not(.btn){display:none}}
 @media(max-width:480px){.stats .grid,.feat,.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+dialog{border:0;border-radius:14px;padding:26px;width:min(400px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,20,41,.65)}
+dialog h2{font-size:24px;margin-bottom:6px}dialog p.s{margin:0 0 14px;color:var(--mut);font-size:14px}
+dialog label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:16px Figtree,sans-serif;background:var(--bg);color:var(--ink)}
+dialog .btn{width:100%;margin-top:16px}
+.lk{background:none;border:0;color:var(--navy2);font:600 14px Figtree,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
+@media (prefers-color-scheme:dark){.lk{color:#86efac}}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+.x{float:right;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--mut)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<a class="logo" href="#topo"><img src="logo-horizontal-fundo-escuro.png" alt="Simulados Cebraspe" height="36"></a>
-<nav><a href="#provas">Provas</a><a href="#redacao">Redação</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a><a class="btn g sm" href="#planos">Criar conta grátis</a></nav>
+<a class="logo" href="#topo" style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1a3366" stroke="#fff" stroke-width="3"/><rect x="14" y="10" width="34" height="43" rx="5" fill="#fff"/><rect x="20" y="19" width="22" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="27" width="15" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="35" width="10" height="3.5" rx="1.75" fill="#0f2044"/><circle cx="45" cy="45" r="14" fill="#16a34a" stroke="#1a3366" stroke-width="3.5"/><path d="M38.5 45.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simulados <span style="color:#4ade80">Cebraspe</span></span></a>
+<nav><a href="#provas">Provas</a><a href="#redacao">Redação</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a><span id="navauth" style="display:flex;gap:8px;align-items:center"></span></nav>
 </div></header>
 
 <div class="hero" id="topo"><div class="wrap">
 <div>
 <h1>Treine para o concurso como se fosse a prova.</h1>
 <p>Simulados de 50 questões no estilo Cebraspe para Analista Legislativo e Tribunal de Justiça, com correção na hora, gabaritos comentados e redação.</p>
-<div class="cta"><a class="btn g" href="#planos">Criar conta grátis</a><a class="btn n" href="#planos">Entrar</a></div>
+<div class="cta" id="heroCta"><button class="btn g" data-open="cadastro">Criar conta grátis</button><button class="btn n" data-open="login">Entrar</button></div>
 <div class="tags"><span>Certo ou Errado</span><span>Nota com penalidade</span><span>Cronômetro de prova</span></div>
 </div>
 <div class="demo" aria-live="polite">
@@ -173,10 +184,8 @@ footer{background:var(--navy);color:#8d9bc0;font-size:13px;text-align:center;pad
 
 <section id="planos" style="padding-top:0"><div class="wrap">
 <div class="sh"><h2>Comece hoje</h2><p>Crie sua conta e faça o primeiro simulado agora.</p></div>
-<div class="plans">
-<div class="box plan"><h3>Grátis</h3><div class="price">R$ 0</div><ul><li>Simulados de exemplo</li><li>Correção na hora</li><li>Histórico básico</li></ul><p><a class="btn" href="#">Criar conta grátis</a></p></div>
-<div class="box plan hl"><h3>Completo</h3><div class="price">Em breve</div><ul><li>Todas as provas</li><li>Redações ilimitadas</li><li>Estatísticas por disciplina</li></ul><p><a class="btn g" href="#">Entrar na lista de espera</a></p></div>
-</div>
+<div id="aviso" class="box" style="display:none;margin-bottom:16px"></div>
+<div class="plans" id="plans"><p style="color:var(--mut)">Carregando planos...</p></div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap" style="max-width:760px">
@@ -189,10 +198,23 @@ footer{background:var(--navy);color:#8d9bc0;font-size:13px;text-align:center;pad
 
 <div class="final"><div class="wrap">
 <h2>Treine como se fosse a prova.</h2><p>Sua aprovação começa no próximo simulado.</p>
-<a class="btn g" href="#planos">Criar conta grátis</a>
+<button class="btn g" data-open="cadastro" id="finalCta">Criar conta grátis</button>
 </div></div>
 <footer><div class="wrap">© 2026 Simulados Cebraspe. Material de estudo independente, sem vínculo com a banca.</div></footer>
 
+
+<dialog id="dlg" aria-labelledby="dt">
+<button class="x" id="dx" aria-label="Fechar">×</button>
+<h2 id="dt"></h2><p class="s" id="ds"></p>
+<form id="fm" novalidate>
+<div id="fN"><label for="iN">Nome</label><input id="iN" autocomplete="name"></div>
+<div id="fE"><label for="iE">E-mail</label><input id="iE" type="email" autocomplete="email"></div>
+<div id="fP"><label for="iP">Senha</label><input id="iP" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres"></div>
+<div class="err" id="er" role="alert"></div>
+<button class="btn g" id="go" type="submit"></button>
+</form>
+<div style="text-align:center;margin-top:10px"><button class="lk" id="l1"></button><br><button class="lk" id="l2"></button></div>
+</dialog>
 <script>
 const Q=[
 ["A função social da propriedade está prevista na Constituição Federal como princípio da ordem econômica.",true,"Certo. O art. 170, III, da CF/88 traz a função social da propriedade entre os princípios da ordem econômica."],
@@ -231,6 +253,71 @@ $("ln").textContent=lines+" / 30";$("nb").style.width=Math.min(100,lines/30*100)
 $("nb").style.background=lines>30?"#dc2626":"";
 $("wd").textContent=(v.trim().match(/\S+/g)||[]).length;$("ch").textContent=v.length});
 $("tr").onclick=()=>{ta.value="";clearInterval(timer);timer=null;$("tm").textContent="00:00";ta.dispatchEvent(new Event("input"))};
+
+// ===== Conta, login e planos =====
+const API=p=>fetch(p.url,{method:p.m||"GET",headers:{"Content-Type":"application/json",...(tk()?{Authorization:"Bearer "+tk()}:{})},body:p.b?JSON.stringify(p.b):undefined})
+ .then(async r=>{let j={};try{j=await r.json()}catch(e){}if(!r.ok){const d=j.detail;throw new Error(typeof d==="string"?d:"Confira os dados e tente de novo.")}return j});
+function tk(){try{return localStorage.getItem("token")||""}catch(e){return ""}}
+function setTk(t){try{t?localStorage.setItem("token",t):localStorage.removeItem("token")}catch(e){}}
+let user=null,sub=null,view="login",wantPlan=null,resetTk=null;
+const dlg=$("dlg");
+const V={
+ login:{t:"Entrar",s:"Acesse sua conta para continuar de onde parou.",b:"Entrar",f:["E","P"],l1:["Criar conta grátis","cadastro"],l2:["Esqueci minha senha","esqueci"]},
+ cadastro:{t:"Criar conta grátis",s:"Leva menos de um minuto.",b:"Criar conta",f:["N","E","P"],l1:["Já tenho conta. Entrar","login"]},
+ esqueci:{t:"Redefinir senha",s:"Enviaremos um link para o seu e-mail.",b:"Enviar link",f:["E"],l1:["Voltar para Entrar","login"]},
+ redefinir:{t:"Criar nova senha",s:"Escolha uma senha nova para a sua conta.",b:"Salvar nova senha",f:["P"]}
+};
+function openD(v){view=v;const c=V[v];$("dt").textContent=c.t;$("ds").textContent=c.s;$("go").textContent=c.b;$("er").textContent="";
+ ["N","E","P"].forEach(k=>$("f"+k).style.display=c.f.includes(k)?"":"none");
+ $("iP").autocomplete=v==="login"?"current-password":"new-password";
+ [["l1",c.l1],["l2",c.l2]].forEach(([id,x])=>{const b=$(id);b.style.display=x?"":"none";if(x){b.textContent=x[0];b.onclick=()=>openD(x[1])}});
+ if(!dlg.open)dlg.showModal();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b){wantPlan=null;openD(b.dataset.open)}});
+$("dx").onclick=()=>dlg.close();
+$("fm").onsubmit=async e=>{e.preventDefault();const er=$("er"),go=$("go");er.style.color="";er.textContent="";
+ const email=$("iE").value.trim(),senha=$("iP").value;go.disabled=true;
+ try{
+  if(view==="login"||view==="cadastro"){
+   const r=await API({url:"/api/"+view,m:"POST",b:view==="login"?{email,senha}:{nome:$("iN").value,email,senha}});
+   setTk(r.token);dlg.close();await boot();if(wantPlan){const p=wantPlan;wantPlan=null;assinar(p)}
+  }else if(view==="esqueci"){
+   await API({url:"/api/esqueci",m:"POST",b:{email}});er.style.color="var(--green)";er.textContent="Se o e-mail estiver cadastrado, o link foi enviado."
+  }else{
+   await API({url:"/api/redefinir",m:"POST",b:{token:resetTk,senha}});history.replaceState(null,"","/");openD("login");$("er").style.color="var(--green)";$("er").textContent="Senha alterada. Agora é só entrar."
+  }
+ }catch(x){er.textContent=x.message==="Failed to fetch"?"Sem conexão com o servidor. Tente de novo.":x.message}
+ go.disabled=false};
+function nav(){const n=$("navauth"),h=$("heroCta");
+ if(user){n.innerHTML='<span style="font-size:14px">Olá, '+esc(user.nome.split(" ")[0])+'</span><button class="btn sm" id="sair">Sair</button>';
+  $("sair").onclick=()=>{setTk("");user=null;sub=null;boot()};
+  h.innerHTML='<a class="btn g" href="#planos">'+(sub&&sub.ativa?"Minha assinatura":"Ver planos")+'</a>';
+  $("finalCta").outerHTML='<a class="btn g" id="finalCta" href="#planos">Ver planos</a>';
+ }else{n.innerHTML='<button class="btn sm" data-open="login">Entrar</button><button class="btn g sm" data-open="cadastro">Criar conta grátis</button>';
+  h.innerHTML='<button class="btn g" data-open="cadastro">Criar conta grátis</button><button class="btn n" data-open="login">Entrar</button>';
+  $("finalCta").outerHTML='<button class="btn g" data-open="cadastro" id="finalCta">Criar conta grátis</button>'}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+async function planos(){
+ try{const L=await API({url:"/api/planos"});
+  $("plans").innerHTML=L.map(p=>'<div class="box plan'+(p.id==="anual"?" hl":"")+'"><h3>'+esc(p.nome)+'</h3><div class="price">R$ '+p.preco.toLocaleString("pt-BR",{minimumFractionDigits:2})+'</div><ul><li>'+(p.dias?"Acesso por "+p.dias+" dias":"Acesso para sempre")+'</li><li>Todas as provas</li><li>Gabaritos comentados</li></ul><p><button class="btn g" data-plano="'+p.id+'">Assinar</button></p></div>').join("");
+  document.querySelectorAll("[data-plano]").forEach(b=>b.onclick=()=>assinar(b.dataset.plano))
+ }catch(e){$("plans").innerHTML='<p style="color:var(--mut)">Não foi possível carregar os planos agora.</p>'}}
+async function assinar(p){
+ if(!user){wantPlan=p;openD("cadastro");$("ds").textContent="Crie sua conta para assinar o plano escolhido.";return}
+ try{const r=await API({url:"/api/checkout",m:"POST",b:{plano:p}});location.href=r.url}catch(e){aviso(e.message,true)}}
+function aviso(t,bad){const a=$("aviso");a.style.display="block";a.style.borderColor=bad?"var(--bad)":"var(--green)";a.textContent=t;a.scrollIntoView({block:"center"})}
+async function boot(){
+ if(tk()){try{user=await API({url:"/api/eu"});sub=await API({url:"/api/assinatura"})}catch(e){setTk("");user=null;sub=null}}
+ nav();
+ if(sub&&sub.ativa){aviso("Assinatura ativa: plano "+sub.plano+(sub.fim?" até "+new Date(sub.fim+"Z").toLocaleDateString("pt-BR"):" (vitalício)")+".")}}
+(async()=>{
+ planos();await boot();
+ const q=new URLSearchParams(location.search);
+ if(q.get("reset")){resetTk=q.get("reset");openD("redefinir")}
+ const pg=q.get("pagamento");
+ if(pg){history.replaceState(null,"","/");
+  aviso(pg==="success"?"Pagamento recebido! Sua assinatura é liberada assim que o Mercado Pago confirmar (costuma levar poucos segundos).":pg==="pending"?"Pagamento pendente. Liberamos o acesso assim que for confirmado.":"O pagamento não foi concluído. Você pode tentar de novo.",pg==="failure");
+  if(pg!=="failure")setTimeout(boot,5000)}
+})();
 </script>
 </body>
 </html>
