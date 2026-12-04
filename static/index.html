@@ -1,250 +1,235 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulados Cebraspe – Legislativo e Tribunal de Justiça</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulados Cebraspe</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14213d;--paper:#f2f4f7;--card:#fff;--line:#d5dae2;--ok:#0f6b4f;--okbg:#e3f3ec;--bad:#a8261b;--badbg:#fbe9e7;--acc:#1d3f8a;--mut:#5b6678}
+:root{--navy:#0f2044;--navy2:#1a3366;--green:#16a34a;--green-l:#dcfce7;--bg:#f4f6fb;--card:#fff;--ink:#0f2044;--mut:#5b6785;--line:#dde3f0;--bad:#dc2626;--bad-l:#fee2e2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1429;--card:#121f3d;--ink:#eef2fb;--mut:#9aa8c9;--line:#243357;--green-l:#0f3a24;--bad-l:#3f1517}}
+:root[data-theme="dark"]{--bg:#0a1429;--card:#121f3d;--ink:#eef2fb;--mut:#9aa8c9;--line:#243357;--green-l:#0f3a24;--bad-l:#3f1517}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Public Sans',system-ui,sans-serif}
-header{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px 20px}
-header b{font:600 20px Literata,Georgia,serif;margin-right:auto}
-nav{display:flex;flex-wrap:wrap;gap:4px}
-nav button{background:none;border:0;color:#c9d3ea;padding:8px 12px;border-radius:6px;font:inherit;cursor:pointer}
-nav button:hover,nav button.on{background:#26365e;color:#fff}
-main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
-h1,h2{font-family:Literata,Georgia,serif;line-height:1.25;margin:.2em 0 .5em}
-h1{font-size:28px}h2{font-size:20px}
-.mut{color:var(--mut);font-size:14px;margin:.2em 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
-.q{font:400 18px/1.6 Literata,Georgia,serif;margin:.4em 0 .8em}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:8px}
-button:hover{border-color:var(--acc)}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
-.ce{display:flex;gap:10px;flex-wrap:wrap}
-.ce button{min-width:110px;font-weight:600}
-.ce .sel{border-color:var(--acc);background:#e8eefc}
-.ce .ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
-.ce .bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.fb{margin:.8em 0 0;padding:10px 12px;border-radius:8px;background:#eef1f6;font-size:15px}
-.okt{background:var(--okbg)}.badt{background:var(--badbg)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--paper);padding:8px 0;z-index:2}
-.clock{font:600 20px Literata,serif;font-variant-numeric:tabular-nums}
-.big{font:600 36px Literata,serif;margin:.1em 0}.big small{font:400 15px 'Public Sans',sans-serif;color:var(--mut)}
-label{display:block;font-size:14px;color:var(--mut);margin:10px 0}
-input,select,textarea{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);background:#fff}
-textarea{min-height:300px;font:400 17px/1.7 Literata,Georgia,serif}
-.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.chk input{width:auto;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-summary{cursor:pointer;font-weight:600}.sub{padding:10px 0;border-top:1px solid var(--line)}
-@media print{header,.row,.bar button{display:none}body{background:#fff}.card{break-inside:avoid}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font:700 20px Fraunces,Georgia,serif;text-decoration:none}
+nav{display:flex;gap:20px;align-items:center}
+nav a{font-size:14px;text-decoration:none;opacity:.85}nav a:hover{opacity:1}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px 20px;border-radius:8px;font:600 15px Figtree,sans-serif;cursor:pointer;text-decoration:none}
+.btn.g{background:var(--green);border-color:var(--green);color:#fff}.btn.g:hover{background:#15803d}
+.btn.n{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.sm{padding:7px 14px;font-size:14px}
+.hero{background:var(--navy);color:#fff;padding:64px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero p{color:#c4cee6;font-size:18px;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#c4cee6}
+.tags span{border:1px solid #2f4478;padding:4px 10px;border-radius:99px}
+.demo{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.demo-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.q{font-weight:600;margin:0 0 14px}
+.opts{display:flex;gap:10px}
+.opts button{flex:1;padding:12px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:600 15px Figtree,sans-serif;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--navy2)}
+.opts .ok{border-color:var(--green);background:var(--green-l)}.opts .no{border-color:var(--bad);background:var(--bad-l)}
+.fb{margin-top:14px;font-size:14px;padding:12px;border-radius:8px;background:var(--bg);display:none}
+.fb.show{display:block}
+.demo-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}
+.stats{margin-top:-46px;position:relative}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.stat b{display:block;font:700 34px Fraunces,Georgia,serif;color:var(--green)}
+.stat span{font-size:14px;color:var(--mut)}
+section{padding:72px 0}
+.sh{max-width:60ch;margin-bottom:30px}.sh h2{font-size:clamp(26px,3.5vw,36px)}.sh p{color:var(--mut);margin:10px 0 0}
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:20px}
+.tabs button{border:0;background:transparent;color:var(--mut);padding:9px 18px;border-radius:7px;font:600 15px Figtree,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.panel{display:none;grid-template-columns:1fr 1fr;gap:20px}.panel.on{display:grid}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.box h3{font-size:20px;margin-bottom:10px}
+.box ul{margin:0;padding-left:0;list-style:none}
+.box li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+.box li:last-child{border:0}
+.box li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feat .box{padding:18px}.feat h3{font-size:17px}.feat p{margin:0;color:var(--mut);font-size:14px}
+.ico{width:38px;height:38px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:18px;margin-bottom:12px}
+.ico.g{background:var(--green)}
+.band{background:var(--navy);color:#fff}
+.band .sh p{color:#c4cee6}
+.essay{display:grid;grid-template-columns:1.3fr .7fr;gap:20px}
+.essay .box{background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:8px;padding:12px;font:15px/1.6 Figtree,sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
+.meter{display:flex;flex-direction:column;gap:14px}
+.meter .big{font:700 40px Fraunces,Georgia,serif}
+.meter small{color:var(--mut);display:block}
+.note{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.note i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps .box{position:relative;padding-top:50px}
+.steps .box:before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps p{margin:0;color:var(--mut);font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:760px}
+.plan.hl{border:2px solid var(--green)}
+.price{font:700 34px Fraunces,Georgia,serif;margin:6px 0 12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;padding:15px 0;font-weight:600}
+details p{margin:0 0 15px;color:var(--mut)}
+.final{background:var(--navy);color:#fff;text-align:center;padding:60px 0}
+.final p{color:#c4cee6;margin:10px 0 22px}
+footer{background:var(--navy);color:#8d9bc0;font-size:13px;text-align:center;padding:0 0 28px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:860px){.hero .wrap,.essay,.panel.on{grid-template-columns:1fr}.stats .grid,.feat,.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}nav a:not(.btn){display:none}}
+@media(max-width:480px){.stats .grid,.feat,.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header>
-  <b>Simulados Cebraspe</b>
-  <div id="usr" style="display:none;gap:10px;align-items:center;color:#c9d3ea"><span id="un"></span><button onclick="logout()" style="padding:6px 12px">Sair</button></div>
-  <nav id="nav">
-    <button data-v="home">Simulados</button>
-    <button data-v="red">Redação</button>
-    <button data-v="gabs">Gabaritos</button>
-    <button data-v="hist">Histórico</button>
-    <button data-v="imp">Importar prova</button>
-    <button data-v="planos">Assinatura</button>
-  </nav>
-</header>
-<main id="app"></main>
+<header><div class="wrap">
+<a class="logo" href="#topo">Simulados Cebraspe</a>
+<nav><a href="#provas">Provas</a><a href="#redacao">Redação</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a><a class="btn g sm" href="#planos">Criar conta grátis</a></nav>
+</div></header>
 
-<script src="auth.js"></script>
+<div class="hero" id="topo"><div class="wrap">
+<div>
+<h1>Treine para o concurso como se fosse a prova.</h1>
+<p>Simulados de 50 questões no estilo Cebraspe para Analista Legislativo e Tribunal de Justiça, com correção na hora, gabaritos comentados e redação.</p>
+<div class="cta"><a class="btn g" href="#planos">Criar conta grátis</a><a class="btn n" href="#planos">Entrar</a></div>
+<div class="tags"><span>Certo ou Errado</span><span>Nota com penalidade</span><span>Cronômetro de prova</span></div>
+</div>
+<div class="demo" aria-live="polite">
+<div class="demo-top"><span id="qn">Questão 1 de 3</span><span>Teste agora, sem cadastro</span></div>
+<div class="bar"><i id="qbar"></i></div>
+<p class="q" id="qt"></p>
+<div class="opts"><button id="bc">Certo</button><button id="be">Errado</button></div>
+<div class="fb" id="fb"></div>
+<div class="demo-foot"><span id="sc">Acertos: 0</span><button class="btn sm g" id="nx" style="display:none">Próxima</button></div>
+</div>
+</div></div>
+
+<div class="stats"><div class="wrap"><div class="grid">
+<div class="stat"><b data-n="50">0</b><span>questões por prova</span></div>
+<div class="stat"><b data-n="2">0</b><span>trilhas: Cebraspe e TJ</span></div>
+<div class="stat"><b data-n="30">0</b><span>linhas na redação</span></div>
+<div class="stat"><b data-n="100">0</b><span>% do histórico salvo</span></div>
+</div></div></div>
+
+<section id="provas"><div class="wrap">
+<div class="sh"><h2>Escolha sua trilha</h2><p>Cada prova segue o formato e a linguagem da banca. Veja o que muda entre as duas.</p></div>
+<div class="tabs" role="tablist"><button class="on" data-t="0" role="tab">Analista Legislativo</button><button data-t="1" role="tab">Tribunal de Justiça</button></div>
+<div class="panel on" data-p="0">
+<div class="box"><h3>Disciplinas</h3><ul><li>Língua Portuguesa</li><li>Regimento e processo legislativo</li><li>Direito Constitucional</li><li>Direito Administrativo</li><li>Raciocínio lógico</li></ul></div>
+<div class="box"><h3>Como é a prova</h3><ul><li>50 itens no estilo Certo ou Errado</li><li>Cada erro anula um acerto</li><li>Tempo sugerido: 4 horas</li><li>Redação dissertativa ao final</li></ul></div>
+</div>
+<div class="panel" data-p="1">
+<div class="box"><h3>Disciplinas</h3><ul><li>Língua Portuguesa</li><li>Direito Processual Civil e Penal</li><li>Direito Constitucional</li><li>Organização judiciária</li><li>Noções de informática</li></ul></div>
+<div class="box"><h3>Como é a prova</h3><ul><li>50 questões por simulado</li><li>Gabarito comentado item a item</li><li>Tempo sugerido: 4 horas</li><li>Redação com contador de linhas</li></ul></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sh"><h2>Tudo o que você precisa para treinar</h2></div>
+<div class="feat">
+<div class="box"><div class="ico">📝</div><h3>Provas completas</h3><p>50 questões por prova, separadas entre Cebraspe e Tribunal de Justiça.</p></div>
+<div class="box"><div class="ico g">⚡</div><h3>Correção rápida</h3><p>Veja o gabarito comentado assim que responder, ou corrija tudo no final.</p></div>
+<div class="box"><div class="ico">✍️</div><h3>Redação</h3><p>Cronômetro, contador de linhas e cálculo da nota.</p></div>
+<div class="box"><div class="ico g">☁️</div><h3>Tudo na sua conta</h3><p>Histórico, gabaritos e redações salvos para acessar de qualquer aparelho.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="redacao"><div class="wrap">
+<div class="sh"><h2>Experimente o contador da redação</h2><p>Escreva no campo abaixo e veja linhas, palavras e tempo em ação.</p></div>
+<div class="essay">
+<div class="box"><textarea id="ta" placeholder="Digite seu texto aqui. O limite é de 30 linhas de 90 caracteres."></textarea></div>
+<div class="box meter">
+<div><div class="big" id="ln">0 / 30</div><small>linhas estimadas</small></div>
+<div class="note"><i id="nb"></i></div>
+<div><b id="wd">0</b> palavras · <b id="ch">0</b> caracteres</div>
+<div><div class="big" id="tm" style="font-size:30px">00:00</div><small>tempo de escrita</small></div>
+<button class="btn sm" id="tr">Zerar texto e tempo</button>
+</div>
+</div>
+</div></section>
+
+<section id="como"><div class="wrap">
+<div class="sh"><h2>Como funciona</h2></div>
+<div class="steps">
+<div class="box"><h3>Crie a conta</h3><p>É grátis e leva menos de um minuto.</p></div>
+<div class="box"><h3>Escolha a prova</h3><p>Analista Legislativo ou Tribunal de Justiça.</p></div>
+<div class="box"><h3>Responda</h3><p>Com correção imediata ou só no final.</p></div>
+<div class="box"><h3>Revise</h3><p>Consulte o histórico e refaça seus erros.</p></div>
+</div>
+</div></section>
+
+<section id="planos" style="padding-top:0"><div class="wrap">
+<div class="sh"><h2>Comece hoje</h2><p>Crie sua conta e faça o primeiro simulado agora.</p></div>
+<div class="plans">
+<div class="box plan"><h3>Grátis</h3><div class="price">R$ 0</div><ul><li>Simulados de exemplo</li><li>Correção na hora</li><li>Histórico básico</li></ul><p><a class="btn" href="#">Criar conta grátis</a></p></div>
+<div class="box plan hl"><h3>Completo</h3><div class="price">Em breve</div><ul><li>Todas as provas</li><li>Redações ilimitadas</li><li>Estatísticas por disciplina</li></ul><p><a class="btn g" href="#">Entrar na lista de espera</a></p></div>
+</div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:760px">
+<div class="sh"><h2>Dúvidas frequentes</h2></div>
+<details><summary>As questões são oficiais da banca?</summary><p>Não. São questões no estilo Cebraspe, feitas para treinar o formato e o raciocínio da prova.</p></details>
+<details><summary>Posso fazer a prova no celular?</summary><p>Sim. A conta guarda seu progresso e você retoma de qualquer aparelho.</p></details>
+<details><summary>Como a nota é calculada?</summary><p>No modelo Certo ou Errado, cada resposta errada anula uma certa. Em branco não pontua.</p></details>
+<details><summary>Preciso pagar para começar?</summary><p>Não. Criar a conta é grátis.</p></details>
+</div></section>
+
+<div class="final"><div class="wrap">
+<h2>Treine como se fosse a prova.</h2><p>Sua aprovação começa no próximo simulado.</p>
+<a class="btn g" href="#planos">Criar conta grátis</a>
+</div></div>
+<footer><div class="wrap">© 2026 Simulados Cebraspe. Material de estudo independente, sem vínculo com a banca.</div></footer>
+
 <script>
-const BASE=[
-{id:'al',nome:'Analista Legislativo – Câmara dos Deputados',tipo:'Direito Constitucional e Processo Legislativo',q:[
-['A Câmara dos Deputados compõe-se de representantes do povo, eleitos pelo sistema proporcional, em cada estado, em cada território e no Distrito Federal.','C','CF, art. 45, caput.'],
-['O número total de deputados e a representação por estado e pelo Distrito Federal são fixados por lei complementar, proporcionalmente à população.','C','CF, art. 45, §1º.'],
-['Compete privativamente à Câmara dos Deputados autorizar, por dois terços de seus membros, a instauração de processo contra o presidente da República.','C','CF, art. 51, I.'],
-['A medida provisória perde a eficácia se não for convertida em lei no prazo de trinta dias, sem possibilidade de prorrogação.','E','CF, art. 62, §3º: o prazo é de 60 dias, prorrogável uma vez por igual período.'],
-['Deputados e senadores são invioláveis, civil e penalmente, por quaisquer de suas opiniões, palavras e votos.','C','CF, art. 53, caput (imunidade material).'],
-['A proposta de emenda à Constituição será aprovada se obtiver, em dois turnos, três quintos dos votos dos membros de cada Casa do Congresso.','C','CF, art. 60, §2º.'],
-['Os projetos de lei de iniciativa do presidente da República têm sua discussão e votação iniciadas no Senado Federal.','E','CF, art. 64: começam pela Câmara dos Deputados.'],
-['As comissões parlamentares de inquérito são criadas mediante requerimento de um terço dos membros da Casa, para apurar fato determinado e por prazo certo.','C','CF, art. 58, §3º.']]},
-{id:'tj',nome:'Tribunal de Justiça – Conhecimentos Jurídicos',tipo:'Direitos fundamentais e Poder Judiciário',q:[
-['O tribunal do júri tem competência para julgar os crimes dolosos contra a vida.','C','CF, art. 5º, XXXVIII, d.'],
-['São inadmissíveis, no processo, as provas obtidas por meios ilícitos.','C','CF, art. 5º, LVI.'],
-['Admite-se a prisão civil por dívida em qualquer hipótese de inadimplemento contratual.','E','CF, art. 5º, LXVII: apenas o devedor voluntário e inescusável de pensão alimentícia; a do depositário infiel é vedada (Súmula Vinculante 25).'],
-['Os juízes de primeiro grau adquirem a vitaliciedade após dois anos de exercício, dependendo de deliberação do tribunal a que estiverem vinculados.','C','CF, art. 95, I.'],
-['Conceder-se-á habeas corpus sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção.','C','CF, art. 5º, LXVIII.'],
-['A lei só pode restringir a publicidade dos atos processuais quando a defesa da intimidade ou o interesse social o exigirem.','C','CF, art. 5º, LX.'],
-['A aposentadoria compulsória dos magistrados ocorre aos 75 anos de idade.','C','CF, art. 40, §1º, II, e LC 152/2015.']]}
-];
-const TEMAS=[
-'A participação popular no processo legislativo brasileiro na era digital.',
-'Transparência e controle social sobre a atuação do Poder Legislativo.',
-'Os efeitos da desinformação sobre a democracia representativa.',
-'O acesso à Justiça e a celeridade processual no Brasil.',
-'Os impactos da inteligência artificial na administração da Justiça.'];
-
-const $=s=>document.querySelector(s),app=$('#app');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='simulados.v1';
-let S={custom:[],hist:[],red:[],draft:{}};
-try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};syncUp()};
-const GRUPOS=[
- {id:'AL',nome:'Cebraspe – Analista Legislativo',ids:['al','al2','adm','pt','cf5'],mais:['al3','al4','al5','al6','al7']},
- {id:'TJ',nome:'Tribunal de Justiça',ids:['tj','tj2','tjc','tjp','tjpe'],mais:['tj3','tj4','tj5','tj6','tj7']}];
-const raw=()=>[...BASE,...(window.EXTRA||[]),...S.custom];
-const completa=g=>({id:'full'+g.id,nome:'Prova completa – '+g.nome,tipo:'todas as matérias',
-  q:g.ids.flatMap(i=>(raw().find(p=>p.id==i)||{q:[]}).q)});
-const provas=()=>[...raw(),...GRUPOS.map(completa)];
-const blocoBtns=(p,t)=>`<div class=sub><b>${esc(p.nome)}</b> <span class=mut>${p.q.length} itens</span><div class=row>${t?`<button onclick="start('${p.id}')">Começar</button>`:''}<button onclick="go('gab','${p.id}')">Gabarito</button></div></div>`;
-const secao=(g,t)=>{const ms=(g.mais||[]).map(i=>raw().find(p=>p.id==i)).filter(Boolean),f=completa(g),bl=g.ids.map(i=>raw().find(p=>p.id==i)).filter(Boolean);
- return `<h2>${esc(g.nome)}</h2><section class=card><b>${esc(f.nome)}</b><p class=mut>${f.q.length} questões</p>
- <div class=row>${t?`<button class=pri onclick="start('${f.id}')">Começar prova completa</button>`:''}<button onclick="go('gab','${f.id}')">Gabarito completo</button></div>
- <details style="margin-top:12px"><summary>${t?'Treinar por matéria':'Gabarito por matéria'}</summary>${bl.map(p=>blocoBtns(p,t)).join('')}</details>${ms.length?`<details style="margin-top:8px"><summary>Mais simulados (${ms.length})</summary>${ms.map(p=>blocoBtns(p,t)).join('')}</details>`:''}</section>`};
-const importadas=t=>S.custom.length?`<h2>Provas importadas</h2><section class=card>${S.custom.map(p=>blocoBtns(p,t)).join('')}</section>`:'';
-const opts=(d,a,b)=>TEMAS.map((t,i)=>i>=a&&i<b?`<option value=${i} ${d.t==i?'selected':''}>${esc(t)}</option>`:'').join('');
-const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const lab=v=>v=='C'?'Certo':'Errado';
-const dt=t=>new Date(t).toLocaleString('pt-BR');
-let R=null,tm=null,rt=null;
-
-function go(v,x){
-  clearInterval(tm);clearInterval(rt);
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
-  if(!bloqueia(v))({home,red,gabs,hist,imp,planos,gab:()=>gab(x)})[v]();scrollTo(0,0);
-}
-$('#nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
-
-/* ---------- Simulados ---------- */
-function home(){
-  app.innerHTML=`<h1>Simulados</h1>
-  <p class=mut>Itens Certo/Errado no estilo Cebraspe: cada item errado anula um certo; em branco vale zero.</p>
-  <label class=chk><input type=checkbox id=imm> Correção rápida: mostra o gabarito assim que você responde</label>
-  ${GRUPOS.map(g=>secao(g,1)).join('')}${importadas(1)}`;
-}
-function start(id){
-  const p=provas().find(x=>x.id==id);
-  R={p,a:Array(p.q.length).fill(null),imm:$('#imm').checked,t0:Date.now()};
-  runView();
-  tm=setInterval(()=>{const e=$('#clock');if(e)e.textContent=fmt(Date.now()-R.t0)},1000);
-}
-function runView(){
-  const{p,a,imm}=R;
-  app.innerHTML=`<div class=bar><h2>${esc(p.nome)}</h2><span id=clock class=clock>${fmt(Date.now()-R.t0)}</span></div>`+
-  p.q.map((q,i)=>{
-    const r=a[i],lock=imm&&r;
-    return `<section class=card><p class=mut>Item ${i+1}</p><p class=q>${esc(q[0])}</p>
-    <div class=ce>${['C','E'].map(v=>`<button class="${r==v?'sel':''} ${lock?(v==q[1]?'ok':r==v?'bad':''):''}" ${lock?'disabled':''} onclick="ans(${i},'${v}')">${lab(v)}</button>`).join('')}
-    ${r&&!lock?`<button onclick="ans(${i},null)">Limpar</button>`:''}</div>
-    ${lock?`<p class="fb ${r==q[1]?'okt':'badt'}">${r==q[1]?'Acertou.':'Gabarito: '+lab(q[1])+'.'} ${esc(q[2]||'')}</p>`:''}</section>`}).join('')+
-  `<button class=pri onclick="finish()">Finalizar e corrigir</button>`;
-}
-function ans(i,v){const y=scrollY;R.a[i]=v;runView();scrollTo(0,y)}
-const items=(p,a)=>p.q.map((q,i)=>{
-  const r=a?a[i]:null,g=q[1],cls=r?(r==g?'okt':'badt'):'';
-  return `<section class=card><p class=mut>Item ${i+1}${a?' · '+(r?(r==g?'acertou':'errou'):'em branco'):''}</p><p class=q>${esc(q[0])}</p>
-  <p class="fb ${cls}">Gabarito: <b>${lab(g)}</b>${r&&r!=g?' · sua resposta: '+lab(r):''}<br>${esc(q[2]||'')}</p></section>`}).join('');
-function finish(){
-  clearInterval(tm);
-  const{p,a}=R;let ac=0,er=0,br=0;
-  a.forEach((r,i)=>r?(r==p.q[i][1]?ac++:er++):br++);
-  const liq=ac-er,tempo=Date.now()-R.t0;
-  S.hist.unshift({id:p.id,nome:p.nome,d:Date.now(),a,ac,er,br,liq,tempo});save();
-  app.innerHTML=`<h1>Resultado</h1><section class=card><p class=big>${liq} <small>pontos líquidos (certos − errados)</small></p>
-  <p>${ac} certos · ${er} errados · ${br} em branco · ${fmt(tempo)}</p></section><h2>Correção item a item</h2>${items(p,a)}
-  <div class=row><button class=pri onclick="go('home')">Voltar aos simulados</button></div>`;
-}
-
-/* ---------- Gabaritos ---------- */
-function gabs(){
-  app.innerHTML=`<h1>Gabaritos</h1><p class=mut>Ficam salvos aqui, com comentário, para consulta e impressão.</p>${GRUPOS.map(g=>secao(g,0)).join('')}${importadas(0)}`;
-}
-function gab(id){
-  const p=provas().find(x=>x.id==id);
-  app.innerHTML=`<h1>${esc(p.nome)}</h1>
-  <section class=card><p class=mut>Resumo</p><p>${p.q.map((q,i)=>`<b>${i+1}</b>-${q[1]}`).join(' &nbsp; ')}</p></section>
-  ${items(p,null)}<div class=row><button onclick="print()">Imprimir / salvar em PDF</button><button onclick="go('gabs')">Voltar</button></div>`;
-}
-
-/* ---------- Histórico ---------- */
-function hist(){
-  app.innerHTML=`<h1>Histórico</h1><h2>Simulados feitos</h2>`+
-  (S.hist.length?S.hist.map((h,i)=>`<section class=card><b>${esc(h.nome)}</b><p class=mut>${dt(h.d)} · ${fmt(h.tempo)}</p>
-  <p>${h.liq} pontos líquidos (${h.ac} certos, ${h.er} errados, ${h.br} em branco)</p>
-  <div class=row><button onclick="rever(${i})">Rever correção</button><button onclick="delH(${i})">Excluir</button></div></section>`).join(''):'<p class=mut>Nenhum simulado feito ainda. Comece em Simulados.</p>')+
-  `<h2>Redações salvas</h2>`+
-  (S.red.length?S.red.map((r,i)=>`<section class=card><p class=mut>${dt(r.d)} · ${esc(r.nota||'sem nota')}</p><p><b>${esc(r.tema)}</b></p>
-  <p style="white-space:pre-wrap;font-family:Literata,serif">${esc(r.x)}</p><div class=row><button onclick="delR(${i})">Excluir</button></div></section>`).join(''):'<p class=mut>Nenhuma redação salva.</p>');
-}
-function rever(i){
-  const h=S.hist[i],p=provas().find(x=>x.id==h.id);
-  if(!p){alert('A prova deste simulado foi removida.');return}
-  app.innerHTML=`<h1>${esc(h.nome)}</h1><p class=mut>${dt(h.d)} · ${h.liq} pontos líquidos</p>${items(p,h.a)}<div class=row><button onclick="go('hist')">Voltar</button></div>`;
-}
-function delH(i){if(confirm('Excluir este resultado?')){S.hist.splice(i,1);save();hist()}}
-function delR(i){if(confirm('Excluir esta redação?')){S.red.splice(i,1);save();hist()}}
-
-/* ---------- Redação ---------- */
-function red(){
-  const d=S.draft;
-  app.innerHTML=`<h1>Redação</h1>
-  <label>Tema<select id=tm><optgroup label="Cebraspe – Analista Legislativo">${opts(d,0,3)}</optgroup><optgroup label="Tribunal de Justiça">${opts(d,3,5)}</optgroup></select></label>
-  <div class=bar><span id=cnt class=mut></span><span id=rc class=clock>00:00</span><button onclick="rstart()">Iniciar cronômetro</button></div>
-  <textarea id=tx placeholder="Escreva aqui o texto dissertativo-argumentativo…">${esc(d.x||'')}</textarea>
-  <section class=card><h2>Correção rápida</h2>
-  <p class=mut>Fórmula usada em muitas provas Cebraspe: nota = NC − (NE ÷ TL). Confira pesos e limites no edital do seu concurso.</p>
-  <div class=grid>
-  <label>NC – nota de conteúdo (estrutura e desenvolvimento do tema)<input id=nc type=number min=0 step=0.5 value="${d.nc??''}"></label>
-  <label>NE – quantidade de erros de escrita<input id=ne type=number min=0 value="${d.ne??''}"></label>
-  <label>TL – total de linhas (calculado, pode ajustar)<input id=tl type=number min=1></label></div>
-  <p class=big id=nota></p>
-  <div class=row><button class=pri id=sv onclick="rsave()">Salvar redação</button></div></section>`;
-  ['tm','tx','nc','ne','tl'].forEach(id=>$('#'+id).addEventListener('input',e=>{if(id=='tl')e.target.dataset.m=1;upd()}));
-  upd();
-}
-function upd(){
-  const x=$('#tx').value,w=(x.trim().match(/\S+/g)||[]).length,est=Math.max(1,Math.ceil(w/11)),tl=$('#tl');
-  S.draft={t:$('#tm').value,x,nc:$('#nc').value,ne:$('#ne').value};save();
-  $('#cnt').textContent=`${w} palavras · cerca de ${est} linhas`;
-  if(!tl.dataset.m)tl.value=est;
-  const nc=parseFloat($('#nc').value),ne=parseFloat($('#ne').value)||0,L=parseFloat(tl.value)||1;
-  $('#nota').innerHTML=isNaN(nc)?'':`${Math.max(0,nc-ne/L).toFixed(2).replace('.',',')} <small>nota da redação</small>`;
-}
-function rstart(){const t0=Date.now();clearInterval(rt);rt=setInterval(()=>{const e=$('#rc');if(e)e.textContent=fmt(Date.now()-t0)},1000)}
-function rsave(){
-  const x=$('#tx').value.trim();if(!x){alert('Escreva o texto antes de salvar.');return}
-  S.red.unshift({d:Date.now(),tema:TEMAS[$('#tm').value],x,nota:$('#nota').textContent.trim()});save();
-  $('#sv').textContent='Salvo no histórico';
-}
-
-/* ---------- Importar prova ---------- */
-function imp(){
-  app.innerHTML=`<h1>Importar prova</h1>
-  <p class=mut>Cole itens de qualquer prova (de concursos anteriores, por exemplo). Uma linha por item, neste formato:</p>
-  <p class=card><code>enunciado do item | C ou E | comentário (opcional)</code></p>
-  <label>Nome da prova<input id=pn placeholder="Ex.: Analista Legislativo – prova de 2022"></label>
-  <label>Itens<textarea id=pt style="min-height:220px;font-size:15px"></textarea></label>
-  <div class=row><button class=pri onclick="doImp()">Salvar prova</button></div>
-  <h2>Provas importadas</h2>`+
-  (S.custom.length?S.custom.map((p,i)=>`<section class=card><b>${esc(p.nome)}</b><p class=mut>${p.q.length} itens</p><div class=row><button onclick="delP(${i})">Excluir</button></div></section>`).join(''):'<p class=mut>Nenhuma prova importada.</p>');
-}
-function doImp(){
-  const nome=$('#pn').value.trim(),q=[];
-  $('#pt').value.split('\n').forEach(l=>{
-    const p=l.split('|').map(s=>s.trim());
-    if(p.length>=2&&p[0]&&/^[CE]$/i.test(p[1]))q.push([p[0],p[1].toUpperCase(),p[2]||'']);
-  });
-  if(!nome||!q.length){alert('Informe o nome e ao menos um item no formato: enunciado | C ou E | comentário');return}
-  S.custom.push({id:'c'+Date.now(),nome,tipo:'Prova importada',q});save();imp();
-}
-function delP(i){if(confirm('Excluir esta prova?')){S.custom.splice(i,1);save();imp()}}
-
-boot();
+const Q=[
+["A função social da propriedade está prevista na Constituição Federal como princípio da ordem econômica.",true,"Certo. O art. 170, III, da CF/88 traz a função social da propriedade entre os princípios da ordem econômica."],
+["No modelo Certo ou Errado, deixar o item em branco anula um item correto.",false,"Errado. O item em branco não pontua nem anula. Quem anula um certo é a resposta errada."],
+["A administração pública pode anular seus próprios atos quando ilegais.",true,"Certo. É o princípio da autotutela, previsto na Súmula 473 do STF."]];
+let i=0,hits=0,done=false;
+const $=id=>document.getElementById(id);
+function load(){done=false;$("qt").textContent=Q[i][0];$("qn").textContent="Questão "+(i+1)+" de "+Q.length;$("qbar").style.width=(i/Q.length*100)+"%";
+["bc","be"].forEach(b=>{$(b).className="";$(b).disabled=false});$("fb").className="fb";$("nx").style.display="none";$("sc").textContent="Acertos: "+hits}
+function ans(v){if(done)return;done=true;const r=Q[i][1]===v;if(r)hits++;
+$(v?"bc":"be").className=r?"ok":"no";if(!r)$(Q[i][1]?"bc":"be").className="ok";
+$("fb").textContent=(r?"Você acertou. ":"Você errou. ")+Q[i][2];$("fb").className="fb show";
+$("sc").textContent="Acertos: "+hits;$("qbar").style.width=((i+1)/Q.length*100)+"%";
+$("nx").style.display="inline-block";$("nx").textContent=i<Q.length-1?"Próxima":"Ver resultado"}
+$("bc").onclick=()=>ans(true);$("be").onclick=()=>ans(false);
+$("nx").onclick=()=>{if(i<Q.length-1){i++;load()}else{
+$("qt").textContent="Você fez "+hits+" de "+Q.length+" acertos. Crie sua conta para fazer a prova completa de 50 questões.";
+$("qn").textContent="Resultado";["bc","be"].forEach(b=>$(b).style.display="none");$("fb").className="fb";$("nx").textContent="Refazer";
+$("nx").onclick=()=>{i=0;hits=0;["bc","be"].forEach(b=>$(b).style.display="");$("nx").onclick=null;location.reload()}}};
+load();
+// contadores
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+const n=+e.target.dataset.n;let c=0;const t=setInterval(()=>{c+=Math.max(1,Math.ceil(n/30));if(c>=n){c=n;clearInterval(t)}e.target.textContent=c},30)}),{threshold:.6});
+document.querySelectorAll("[data-n]").forEach(b=>io.observe(b));
+// abas
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.t))});
+// redação
+const ta=$("ta");let t0=0,timer=null;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+ta.addEventListener("input",()=>{
+if(!timer){t0=Date.now();timer=setInterval(()=>$("tm").textContent=fmt(Math.floor((Date.now()-t0)/1000)),1000)}
+const v=ta.value;const lines=v?v.split("\n").reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/90)),0):0;
+$("ln").textContent=lines+" / 30";$("nb").style.width=Math.min(100,lines/30*100)+"%";
+$("nb").style.background=lines>30?"#dc2626":"";
+$("wd").textContent=(v.trim().match(/\S+/g)||[]).length;$("ch").textContent=v.length});
+$("tr").onclick=()=>{ta.value="";clearInterval(timer);timer=null;$("tm").textContent="00:00";ta.dispatchEvent(new Event("input"))};
 </script>
 </body>
 </html>
