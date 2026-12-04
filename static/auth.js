@@ -51,7 +51,10 @@ async function carregar(dest='home'){
 async function boot(){
   const q=new URLSearchParams(location.search).get('reset');
   if(q)return authView('red',q);
-  if(TOKEN){try{await carregar(new URLSearchParams(location.search).get('pagamento')?'planos':'home')}catch(e){logout()}}else landing();
+  if(TOKEN){const P=new URLSearchParams(location.search),pl=P.get('plano');
+    try{await carregar(P.get('pagamento')||pl?'planos':'home')}catch(e){logout();return}
+    if(pl){history.replaceState(null,'','/app.html');if(!ASS)assinar(pl)}
+  }else landing();
 }
 
 /* ---------- Assinatura ---------- */
@@ -82,5 +85,71 @@ async function planos(){
   <button class=pri onclick="assinar('${p.id}',this)">${p.dias?'Comprar acesso':'Comprar vitalício'}</button></section>`).join('')}</div>
   <p class=mut>O pagamento por Pix, cartão ou boleto é feito no ambiente seguro do Mercado Pago, e os dados do cartão não passam pelo nosso site. Os planos com prazo não renovam sozinhos: ao terminar, você escolhe se quer comprar de novo, e o novo prazo soma ao que restava.</p>`;
 }
-async function assinar(id,b){b.disabled=true;try{const r=await api('/api/checkout','POST',{plano:id});location.href=r.url}catch(e){b.disabled=false;alert(e.message)}}
+/* ---------- Pagamento dentro do site (Mercado Pago Payment Brick) ---------- */
+let payCtl=null,payPoll=null,payAtivou=false;
+function loadMP(){return new Promise((ok,no)=>{if(window.MercadoPago)return ok();const s=document.createElement('script');s.src='https://sdk.mercadopago.com/js/v2';s.onload=ok;s.onerror=()=>no(new Error('Não foi possível carregar o formulário de pagamento. Verifique sua conexão.'));document.head.appendChild(s)})}
+function payCss(){if(document.getElementById('payCss'))return;const s=document.createElement('style');s.id='payCss';
+  s.textContent='#payDlg{border:0;border-radius:16px;padding:0;width:min(520px,96vw);max-height:94dvh;overflow:auto;background:var(--card,#fff);color:var(--ink,#0f2044);box-shadow:0 20px 60px rgba(0,0,0,.45)}#payDlg::backdrop{background:rgba(10,20,41,.7)}#payDlg .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 8px}#payDlg h2{margin:0;font-size:22px}#payDlg .px{background:none;border:0;font-size:28px;line-height:1;padding:0 4px;min-height:0;color:var(--mut,#5b6785);cursor:pointer}#payDlg .pb{padding:4px 20px 22px}#payDlg .pm{margin:10px 0 0;font-size:14px;min-height:20px;color:var(--bad,#dc2626)}#payDlg .pr2{text-align:center}#payDlg .pr2 img{width:210px;max-width:70%;background:#fff;padding:8px;border-radius:12px;border:1px solid var(--line,#dde3f0)}#payDlg .pcode{width:100%;font:12px/1.4 monospace;margin:10px 0;resize:none;min-height:70px}#payDlg .pl{padding:30px 0;text-align:center;color:var(--mut,#5b6785)}';
+  document.head.appendChild(s)}
+function payFechar(){const d=document.getElementById('payDlg');if(d&&d.open)d.close()}
+async function assinar(id,b){
+  if(b)b.disabled=true;
+  try{
+    let cfg=null;try{cfg=await api('/api/mp-config')}catch(e){}
+    if(!cfg||!cfg.public_key){const r=await api('/api/checkout','POST',{plano:id});location.href=r.url;return}  // plano B: página do Mercado Pago
+    const L=await api('/api/planos'),p=L.find(x=>x.id==id);
+    if(!p)throw new Error('Plano não encontrado.');
+    await loadMP();await abrirPagamento(p,cfg.public_key);
+  }catch(e){alert(e.message)}finally{if(b)b.disabled=false}
+}
+async function abrirPagamento(p,key){
+  payCss();const old=document.getElementById('payDlg');if(old)old.remove();payAtivou=false;
+  const d=document.createElement('dialog');d.id='payDlg';d.setAttribute('aria-labelledby','payT');
+  d.innerHTML=`<div class=ph><div><h2 id=payT>Finalizar assinatura</h2><p class=mut style="margin:4px 0 0">${esc(p.nome)} · <b>${BRL(p.preco)}</b> · ${p.dias?p.dias+' dias de acesso':'acesso vitalício'}</p></div><button class=px aria-label="Fechar" onclick="payFechar()">×</button></div>
+  <div class=pb id=payBody><div class=pl id=payLoad>Carregando formas de pagamento…</div><div id=payBrick></div><p class=pm id=payMsg role=alert></p></div>`;
+  document.body.appendChild(d);d.showModal();
+  d.addEventListener('close',()=>{clearInterval(payPoll);try{payCtl&&payCtl.unmount()}catch(e){}payCtl=null;d.remove();if(payAtivou)carregar('planos').catch(()=>{})});
+  const dark=document.documentElement.dataset.theme=='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
+  const mp=new MercadoPago(key,{locale:'pt-BR'});
+  try{
+    payCtl=await mp.bricks().create('payment','payBrick',{
+      initialization:{amount:p.preco},
+      customization:{paymentMethods:{creditCard:'all',debitCard:'all',bankTransfer:'all',ticket:'all'},visual:{style:{theme:dark?'dark':'default'}}},
+      callbacks:{
+        onReady:()=>{const l=document.getElementById('payLoad');if(l)l.remove()},
+        onSubmit:({selectedPaymentMethod,formData})=>new Promise(async(ok,no)=>{
+          const m=document.getElementById('payMsg');if(m)m.textContent='';
+          try{const r=await api('/api/pagar','POST',{plano:p.id,metodo:selectedPaymentMethod,dados:formData});
+            if(r.status=='rejected'){if(m)m.textContent=r.mensagem||'Pagamento recusado. Confira os dados ou tente outro cartão.';return no()}
+            ok();payResultado(d,r)
+          }catch(e){if(m)m.textContent=e.message;no()}}),
+        onError:e=>{console.error(e);const m=document.getElementById('payMsg');if(m)m.textContent='Confira os dados do pagamento e tente de novo.'}
+      }});
+  }catch(e){const l=document.getElementById('payLoad');if(l)l.textContent='Não foi possível abrir o pagamento. Feche e tente de novo.'}
+}
+function payResultado(d,r){
+  try{payCtl&&payCtl.unmount()}catch(e){}payCtl=null;
+  const b=d.querySelector('#payBody'),wait='<p class=mut id=payWait>Aguardando a confirmação… esta janela atualiza sozinha.</p>';
+  if(r.pix&&r.pix.qr_code){
+    b.innerHTML=`<div class=pr2><p><b>Pague com Pix</b></p>${r.pix.qr_code_base64?`<img alt="QR Code do Pix" src="data:image/png;base64,${r.pix.qr_code_base64}">`:''}
+    <p class=mut>Abra o app do seu banco, escolha Pix e escaneie o QR Code, ou use o código copia e cola:</p>
+    <textarea class=pcode readonly id=payCode>${esc(r.pix.qr_code)}</textarea>
+    <div class=row style="justify-content:center"><button class=pri id=payCp>Copiar código</button></div>${wait}</div>`;
+    d.querySelector('#payCp').onclick=async e=>{try{await navigator.clipboard.writeText(r.pix.qr_code)}catch(x){d.querySelector('#payCode').select();document.execCommand('copy')}e.target.textContent='Código copiado!'};
+  }else if(r.boleto_url){
+    b.innerHTML=`<div class=pr2><p><b>Boleto gerado</b></p><p class=mut>O acesso é liberado quando o pagamento for compensado, o que pode levar até 3 dias úteis.</p>
+    <div class=row style="justify-content:center"><a class=pri href="${esc(r.boleto_url)}" target=_blank rel=noopener style="text-decoration:none;color:#fff;padding:10px 18px;border-radius:9px;background:var(--acc,#16a34a);font-weight:600">Abrir boleto</a></div>${wait}</div>`;
+  }else if(r.status=='approved'){
+    b.innerHTML=`<div class=pr2><p style="font-size:42px;margin:6px 0">✓</p><p><b>Pagamento aprovado!</b></p>${wait}</div>`;
+  }else{
+    b.innerHTML=`<div class=pr2><p><b>Pagamento em análise</b></p><p class=mut>Assim que o Mercado Pago confirmar, seu acesso é liberado.</p>${wait}</div>`;
+  }
+  clearInterval(payPoll);let n=0;
+  payPoll=setInterval(async()=>{
+    try{const i=await api('/api/assinatura');
+      if(i.ativa){clearInterval(payPoll);INFO=i;ASS=true;payAtivou=true;
+        b.innerHTML=`<div class=pr2><p style="font-size:42px;margin:6px 0">🎉</p><p><b>Assinatura liberada!</b></p><p class=mut>Todas as provas já estão disponíveis na sua conta.</p><div class=row style="justify-content:center"><button class=pri onclick="payFechar()">Começar a estudar</button></div></div>`}
+    }catch(e){}
+    if(++n>150)clearInterval(payPoll)},4000);
+}
 async function atualizar(){try{await carregar('planos')}catch(e){}}

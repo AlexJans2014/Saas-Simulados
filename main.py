@@ -166,7 +166,7 @@ def put_estado(d: Est, authorization: str = Header("")):
     return {"ok": True}
 
 
-# ---------- Planos e pagamento (Mercado Pago, checkout hospedado) ----------
+# ---------- Planos e pagamento (Mercado Pago) ----------
 PLANOS = {  # id: (nome, preço em R$, dias de acesso; None = vitalício)
     "mensal": ("Mensal", 29.90, 30),
     "semestral": ("Semestral", 149.90, 180),
@@ -211,6 +211,53 @@ def checkout(d: Chk, authorization: str = Header("")):
         print("Erro Mercado Pago:", r.status_code, r.text, flush=True)
         raise HTTPException(502, "Não foi possível abrir o pagamento. Tente de novo em instantes.")
     return {"url": r.json()["init_point"]}
+
+# ---------- Pagamento dentro do site (Payment Brick: cartão, Pix e boleto) ----------
+@app.get("/api/mp-config")
+def mp_config():
+    # Se MP_PUBLIC_KEY não estiver definida, o site cai no checkout hospedado (/api/checkout).
+    return {"public_key": os.environ.get("MP_PUBLIC_KEY", "")}
+
+class Pagar(BaseModel): plano: str; metodo: str = ""; dados: dict
+
+@app.post("/api/pagar")
+def pagar(d: Pagar, authorization: str = Header("")):
+    uid = auth(authorization)
+    if d.plano not in PLANOS: raise HTTPException(400, "Plano inválido.")
+    nome, preco, _ = PLANOS[d.plano]  # o valor vem sempre do servidor, nunca do navegador
+    with db() as q:
+        q.execute("SELECT email FROM usuarios WHERE id=%s", (uid,)); email = q.fetchone()["email"]
+        q.execute("INSERT INTO assinaturas(usuario_id,plano,valor,status) VALUES(%s,%s,%s,'pendente')", (uid, d.plano, preco))
+        aid = q.lastrowid
+    f = d.dados or {}
+    body = {k: f[k] for k in ("token", "issuer_id", "payment_method_id", "installments") if f.get(k) not in (None, "")}
+    if not body.get("payment_method_id"): raise HTTPException(400, "Escolha uma forma de pagamento.")
+    payer = f.get("payer") if isinstance(f.get("payer"), dict) else {}
+    payer.setdefault("email", email)
+    body.update({"transaction_amount": preco, "description": f"Simulados - plano {nome}", "payer": payer,
+                 "external_reference": str(aid), "notification_url": f"{APP_URL}/api/webhook/mp"})
+    h = {**mph(), "X-Idempotency-Key": f"assinatura-{aid}"}
+    r = requests.post(MP + "/v1/payments", json=body, headers=h, timeout=30)
+    try: j = r.json()
+    except Exception: j = {}
+    if r.status_code >= 300:
+        print("Erro Mercado Pago (pagar):", r.status_code, r.text, flush=True)
+        with db() as q: q.execute("UPDATE assinaturas SET status='recusado' WHERE id=%s AND status='pendente'", (aid,))
+        raise HTTPException(400, "Não foi possível processar o pagamento. Confira os dados e tente de novo.")
+    st, pid = j.get("status"), str(j.get("id"))
+    with db() as q: q.execute("UPDATE assinaturas SET mp_payment_id=%s WHERE id=%s", (pid, aid))
+    if st == "approved":  # cartão aprovado na hora; o webhook que chegar depois é ignorado (já não está pendente)
+        libera(aid, pid, float(j.get("transaction_amount") or preco))
+    out = {"status": st}
+    if st == "rejected":
+        with db() as q: q.execute("UPDATE assinaturas SET status='recusado' WHERE id=%s AND status='pendente'", (aid,))
+        out["mensagem"] = "Pagamento recusado. Confira os dados ou tente outro cartão."
+    td = (j.get("point_of_interaction") or {}).get("transaction_data") or {}
+    if td.get("qr_code"):
+        out["pix"] = {"qr_code": td["qr_code"], "qr_code_base64": td.get("qr_code_base64")}
+    url = (j.get("transaction_details") or {}).get("external_resource_url")
+    if url: out["boleto_url"] = url
+    return out
 
 def libera(aid, pid, valor):
     with db() as q:
