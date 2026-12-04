@@ -1,4 +1,4 @@
-import os, re, json, time, hmac, hashlib, secrets, smtplib
+import os, re, json, time, hmac, hashlib, secrets, smtplib, unicodedata
 from email.message import EmailMessage
 from contextlib import contextmanager
 from urllib.parse import urlparse, unquote
@@ -50,6 +50,10 @@ def schema():
           valor DECIMAL(10,2) NOT NULL, status VARCHAR(20) NOT NULL, mp_payment_id VARCHAR(40),
           inicio DATETIME NULL, fim DATETIME NULL, criado_em DATETIME DEFAULT CURRENT_TIMESTAMP,
           INDEX(usuario_id), FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE)""")
+        for ddl in ("ALTER TABLE assinaturas ADD COLUMN pagador VARCHAR(120) NULL",
+                    "ALTER TABLE assinaturas ADD COLUMN avisou_em DATETIME NULL"):
+            try: q.execute(ddl)
+            except Exception: pass  # coluna já existe
 
 def hs(pw, salt=None):
     salt = salt or secrets.token_hex(16)
@@ -146,7 +150,7 @@ def eu(authorization: str = Header("")):
         q.execute("SELECT nome,email FROM usuarios WHERE id=%s", (uid,))
         u = q.fetchone()
     if not u: raise HTTPException(401, "Sessão expirada. Entre novamente.")
-    return u
+    return {**u, "admin": u["email"].lower() in ADMINS}
 
 @app.get("/api/estado")
 def get_estado(authorization: str = Header("")):
@@ -212,7 +216,130 @@ def checkout(d: Chk, authorization: str = Header("")):
         raise HTTPException(502, "Não foi possível abrir o pagamento. Tente de novo em instantes.")
     return {"url": r.json()["init_point"]}
 
-# ---------- Pagamento dentro do site (Payment Brick: cartão, Pix e boleto) ----------
+# ---------- Pix manual (chave do seu banco) + painel do administrador ----------
+# PAGAMENTO=pix (padrão) usa este modo; PAGAMENTO=mp volta ao Mercado Pago (código mais abaixo).
+MODO = "mp" if os.environ.get("PAGAMENTO", "pix").strip().lower() in ("mp", "mercadopago") else "pix"
+ADMINS = {e.strip().lower() for e in os.environ.get("ADMIN_EMAILS", "").split(",") if e.strip()}
+
+@app.get("/api/pagamento-modo")
+def pagamento_modo():
+    return {"modo": MODO, "public_key": os.environ.get("MP_PUBLIC_KEY", "")}
+
+def _tlv(i, v): return f"{i}{len(v):02d}{v}"
+def _crc16(s):
+    c = 0xFFFF
+    for b in s.encode():
+        c ^= b << 8
+        for _ in range(8):
+            c = ((c << 1) ^ 0x1021) & 0xFFFF if c & 0x8000 else (c << 1) & 0xFFFF
+    return f"{c:04X}"
+def _ascii(s, n):
+    return (unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().upper().strip()[:n]) or "NA"
+
+def pix_payload(chave, nome, cidade, valor, ref):
+    """Código 'copia e cola' do Pix (BR Code estático) com valor fixo."""
+    gui = _tlv("00", "br.gov.bcb.pix") + _tlv("01", chave)
+    p = (_tlv("00", "01") + _tlv("26", gui) + _tlv("52", "0000") + _tlv("53", "986") + _tlv("54", f"{valor:.2f}")
+         + _tlv("58", "BR") + _tlv("59", _ascii(nome, 25)) + _tlv("60", _ascii(cidade, 15))
+         + _tlv("62", _tlv("05", re.sub(r"[^A-Za-z0-9]", "", ref)[:25] or "***")))
+    p += "6304"
+    return p + _crc16(p)
+
+def qr_uri(txt):
+    try:
+        import segno  # opcional: pip install segno
+        return segno.make(txt, error="m", micro=False).svg_data_uri(scale=6, border=2)
+    except Exception as e:
+        print("QR Code indisponível (adicione 'segno' ao requirements.txt):", e, flush=True)
+        return None
+
+def manda(para, assunto, texto):
+    host = os.environ.get("SMTP_HOST")
+    if not host:
+        print("E-MAIL (SMTP não configurado):", para, assunto, texto, flush=True); return
+    m = EmailMessage()
+    m["Subject"] = assunto
+    m["From"] = os.environ.get("SMTP_FROM", os.environ.get("SMTP_USER", ""))
+    m["To"] = para
+    m.set_content(texto)
+    with smtplib.SMTP(host, int(os.environ.get("SMTP_PORT", 587)), timeout=15) as s:
+        s.starttls(); s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASS"]); s.send_message(m)
+
+class PixCriar(BaseModel): plano: str
+class PixAvisar(BaseModel): id: int; pagador: str = ""
+class AdmDec(BaseModel): id: int
+
+@app.post("/api/pix/criar")
+def pix_criar(d: PixCriar, authorization: str = Header("")):
+    uid = auth(authorization)
+    if d.plano not in PLANOS: raise HTTPException(400, "Plano inválido.")
+    chave = os.environ.get("PIX_CHAVE", "").strip()
+    if not chave: raise HTTPException(503, "O pagamento por Pix ainda não foi configurado. Tente mais tarde.")
+    nome, preco, _ = PLANOS[d.plano]
+    with db() as q:  # reaproveita o pedido recente do mesmo plano, para não gerar lixo
+        q.execute("""SELECT id FROM assinaturas WHERE usuario_id=%s AND plano=%s AND status='pendente'
+                     AND criado_em>DATE_SUB(NOW(),INTERVAL 3 DAY) ORDER BY id DESC LIMIT 1""", (uid, d.plano))
+        r = q.fetchone()
+        if r: aid = r["id"]
+        else:
+            q.execute("INSERT INTO assinaturas(usuario_id,plano,valor,status) VALUES(%s,%s,%s,'pendente')", (uid, d.plano, preco))
+            aid = q.lastrowid
+    titular = os.environ.get("PIX_NOME", "Simulados")
+    payload = pix_payload(chave, titular, os.environ.get("PIX_CIDADE", "SAO PAULO"), preco, f"SIM{aid}")
+    return {"id": aid, "valor": preco, "payload": payload, "qr": qr_uri(payload), "titular": titular}
+
+@app.post("/api/pix/avisar")
+def pix_avisar(d: PixAvisar, authorization: str = Header("")):
+    uid = auth(authorization)
+    with db() as q:
+        q.execute("UPDATE assinaturas SET pagador=%s, avisou_em=UTC_TIMESTAMP() WHERE id=%s AND usuario_id=%s AND status='pendente'",
+                  (d.pagador.strip()[:120] or None, d.id, uid))
+        if not q.rowcount: raise HTTPException(400, "Pedido não encontrado. Gere o Pix de novo.")
+        q.execute("""SELECT a.plano,a.valor,u.nome,u.email FROM assinaturas a JOIN usuarios u ON u.id=a.usuario_id
+                     WHERE a.id=%s""", (d.id,))
+        a = q.fetchone()
+    for adm in ADMINS:  # avisa o administrador por e-mail (se o SMTP estiver configurado)
+        try:
+            manda(adm, "Novo Pix para conferir",
+                  f"{a['nome']} ({a['email']}) diz que pagou R$ {float(a['valor']):.2f} do plano {a['plano']}"
+                  f"{' — nome no Pix: ' + d.pagador.strip() if d.pagador.strip() else ''}.\n\nConfira no app do banco e aprove em {APP_URL}/app.html (menu Pagamentos).")
+        except Exception as e: print("Falha ao avisar administrador:", e, flush=True)
+    return {"ok": True}
+
+def admin_uid(authorization):
+    uid = auth(authorization)
+    with db() as q:
+        q.execute("SELECT email FROM usuarios WHERE id=%s", (uid,)); u = q.fetchone()
+    if not u or u["email"].lower() not in ADMINS: raise HTTPException(403, "Acesso restrito.")
+    return uid
+
+@app.get("/api/admin/pendentes")
+def adm_pendentes(todos: int = 0, authorization: str = Header("")):
+    admin_uid(authorization)
+    with db() as q:
+        q.execute("""SELECT a.id,a.plano,a.valor,a.pagador,a.avisou_em,u.nome,u.email
+                     FROM assinaturas a JOIN usuarios u ON u.id=a.usuario_id
+                     WHERE a.status='pendente' """ + ("" if todos else "AND a.avisou_em IS NOT NULL ") +
+                  """ORDER BY a.avisou_em IS NULL, a.avisou_em DESC, a.id DESC LIMIT 200""")
+        rows = q.fetchall()
+    return [{**r, "valor": float(r["valor"]), "avisou_em": r["avisou_em"].isoformat() if r["avisou_em"] else None} for r in rows]
+
+@app.post("/api/admin/aprovar")
+def adm_aprovar(d: AdmDec, authorization: str = Header("")):
+    admin_uid(authorization)
+    with db() as q:
+        q.execute("SELECT valor FROM assinaturas WHERE id=%s AND status='pendente'", (d.id,)); r = q.fetchone()
+    if not r: raise HTTPException(400, "Pedido não está mais pendente.")
+    libera(d.id, "pix-manual", float(r["valor"]))
+    return {"ok": True}
+
+@app.post("/api/admin/recusar")
+def adm_recusar(d: AdmDec, authorization: str = Header("")):
+    admin_uid(authorization)
+    with db() as q: q.execute("UPDATE assinaturas SET status='recusado' WHERE id=%s AND status='pendente'", (d.id,))
+    return {"ok": True}
+
+# ---------- Mercado Pago dentro do site (Payment Brick: cartão, Pix e boleto) ----------
 @app.get("/api/mp-config")
 def mp_config():
     # Se MP_PUBLIC_KEY não estiver definida, o site cai no checkout hospedado (/api/checkout).

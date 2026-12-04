@@ -1,4 +1,4 @@
-let ASS=false,INFO={};
+let ASS=false,INFO={},EH_ADM=false,MODO='mp';
 let TOKEN=localStorage.getItem('sim.token'),tsync=null;
 const NOVO=()=>({custom:[],hist:[],red:[],draft:{}});
 async function api(url,m='GET',b){
@@ -44,7 +44,7 @@ function authView(k,tok){
 async function carregar(dest='home'){
   const u=await api('/api/eu'),e=await api('/api/estado');
   if(e.dados&&Object.keys(e.dados).length)Object.assign(S,NOVO(),e.dados);else syncUp();
-  $('#un').textContent=u.nome.split(' ')[0];INFO=await api('/api/assinatura');ASS=INFO.ativa;
+  $('#un').textContent=u.nome.split(' ')[0];INFO=await api('/api/assinatura');ASS=INFO.ativa;EH_ADM=!!u.admin;const ab=document.getElementById('admBtn');if(ab)ab.hidden=!EH_ADM;try{MODO=(await api('/api/pagamento-modo')).modo}catch(e){MODO='mp'}
   if(ASS){const c=await fetch('/api/conteudo',{headers:{Authorization:'Bearer '+TOKEN}});if(c.ok)(0,eval)(await c.text())}
   nav(true);go(dest);
 }
@@ -95,12 +95,33 @@ function payFechar(){const d=document.getElementById('payDlg');if(d&&d.open)d.cl
 async function assinar(id,b){
   if(b)b.disabled=true;
   try{
+    let modo=null;try{modo=await api('/api/pagamento-modo')}catch(e){}
+    if(modo&&modo.modo=='pix'){const L0=await api('/api/planos'),p0=L0.find(x=>x.id==id);if(!p0)throw new Error('Plano não encontrado.');await abrirPix(p0);return}
     let cfg=null;try{cfg=await api('/api/mp-config')}catch(e){}
     if(!cfg||!cfg.public_key){const r=await api('/api/checkout','POST',{plano:id});location.href=r.url;return}  // plano B: página do Mercado Pago
     const L=await api('/api/planos'),p=L.find(x=>x.id==id);
     if(!p)throw new Error('Plano não encontrado.');
     await loadMP();await abrirPagamento(p,cfg.public_key);
   }catch(e){alert(e.message)}finally{if(b)b.disabled=false}
+}
+async function abrirPix(p){
+  payCss();const old=document.getElementById('payDlg');if(old)old.remove();payAtivou=false;
+  const x=await api('/api/pix/criar','POST',{plano:p.id});
+  const d=document.createElement('dialog');d.id='payDlg';d.setAttribute('aria-labelledby','payT');
+  d.innerHTML=`<div class=ph><div><h2 id=payT>Pagar com Pix</h2><p class=mut style="margin:4px 0 0">${esc(p.nome)} · <b>${BRL(x.valor)}</b></p></div><button class=px aria-label="Fechar" onclick="payFechar()">×</button></div>
+  <div class=pb id=payBody><div class=pr2>${x.qr?`<img alt="QR Code do Pix" src="${x.qr}">`:''}
+  <p class=mut>Abra o app do seu banco, escolha <b>Pix</b> e escaneie o QR Code, ou use o código copia e cola. Pague exatamente <b>${BRL(x.valor)}</b> para <b>${esc(x.titular)}</b>.</p>
+  <textarea class=pcode readonly id=payCode>${esc(x.payload)}</textarea>
+  <div class=row style="justify-content:center"><button id=payCp>Copiar código</button></div>
+  <label style="text-align:left">Nome de quem fez o Pix (como aparece no seu banco)<input id=pixNome autocomplete=name></label>
+  <div class=row style="justify-content:center"><button class=pri id=pixOk>Já paguei</button></div>
+  <p class=pm id=payMsg role=alert></p></div></div>`;
+  document.body.appendChild(d);d.showModal();
+  d.addEventListener('close',()=>{clearInterval(payPoll);d.remove();if(payAtivou)carregar('planos').catch(()=>{})});
+  d.querySelector('#payCp').onclick=async e=>{try{await navigator.clipboard.writeText(x.payload)}catch(z){d.querySelector('#payCode').select();document.execCommand('copy')}e.target.textContent='Código copiado!'};
+  d.querySelector('#pixOk').onclick=async e=>{const b=e.target,m=d.querySelector('#payMsg');b.disabled=true;m.textContent='';
+    try{await api('/api/pix/avisar','POST',{id:x.id,pagador:d.querySelector('#pixNome').value});payResultado(d,{status:'pending'})}
+    catch(err){m.textContent=err.message;b.disabled=false}};
 }
 async function abrirPagamento(p,key){
   payCss();const old=document.getElementById('payDlg');if(old)old.remove();payAtivou=false;
@@ -142,7 +163,7 @@ function payResultado(d,r){
   }else if(r.status=='approved'){
     b.innerHTML=`<div class=pr2><p style="font-size:42px;margin:6px 0">✓</p><p><b>Pagamento aprovado!</b></p>${wait}</div>`;
   }else{
-    b.innerHTML=`<div class=pr2><p><b>Pagamento em análise</b></p><p class=mut>Assim que o Mercado Pago confirmar, seu acesso é liberado.</p>${wait}</div>`;
+    b.innerHTML=`<div class=pr2><p><b>Pagamento em análise</b></p><p class=mut>Assim que o pagamento for conferido, seu acesso é liberado. Você pode fechar esta janela: quando for liberado, o acesso aparece na sua conta.</p>${wait}</div>`;
   }
   clearInterval(payPoll);let n=0;
   payPoll=setInterval(async()=>{

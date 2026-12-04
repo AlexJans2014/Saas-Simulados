@@ -135,6 +135,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px}
     <button data-v="hist">Histórico</button>
     <button data-v="imp">Importar prova</button>
     <button data-v="planos">Assinatura</button>
+    <button data-v="admin" id="admBtn" hidden>Pagamentos</button>
     <button class="mob-only" onclick="logout()">Sair</button>
   </nav>
 </header>
@@ -197,7 +198,7 @@ let R=null,tm=null,rt=null;
 function go(v,x){
   clearInterval(tm);clearInterval(rt);
   document.querySelectorAll('header [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));setMenu(false);
-  if(!bloqueia(v))({home,red,gabs,hist,imp,planos,config,gab:()=>gab(x)})[v]();scrollTo(0,0);
+  if(!bloqueia(v))({home,red,gabs,hist,imp,planos,config,admin:adminView,gab:()=>gab(x)})[v]();scrollTo(0,0);
   const im=$('#imm');if(im&&PREF.imm)im.checked=true;
 }
 const hd=$('header');
@@ -341,7 +342,7 @@ function aplicaPref(){const r=document.documentElement;PREF.tema==='auto'?r.remo
 function setPref(k,v){PREF[k]=v;try{localStorage.setItem('sim.pref',JSON.stringify(PREF))}catch(e){}aplicaPref()}
 aplicaPref();
 const _bq=window.bloqueia;
-window.bloqueia=v=>v==='config'?false:_bq(v);
+window.bloqueia=v=>(v==='config'||v==='admin')?false:_bq(v);
 window.planos=async function(){
   let L;try{L=await api('/api/planos')}catch(e){return}
   const vit=ASS&&!INFO.fim,ret=new URLSearchParams(location.search).get('pagamento');
@@ -358,7 +359,7 @@ window.planos=async function(){
     <ul><li>${p.dias?p.dias+' dias de acesso':'Acesso para sempre'}</li>${p.dias>30?`<li>Sai por ${BRL(pm)} ao mês${eco>0?' ('+eco+'% de economia)':''}</li>`:''}<li>Provas completas de 50 questões</li><li>Simulados extras e redação</li><li>Histórico salvo na conta</li></ul>
     <button class=pri onclick="assinar('${p.id}',this)">${p.dias?(ASS?'Renovar acesso':'Assinar'):'Comprar vitalício'}</button></div>`}).join('');
   app.innerHTML=`<h1>Assinatura</h1>${banner}${wait}`+(vit?`<details><summary>Ver planos mesmo assim</summary><div class=plans>${cards}</div></details>`:`<div class=plans>${cards}</div>`)
-    +`<p class=nota>O pagamento por Pix, cartão ou boleto é feito no ambiente seguro do Mercado Pago, e os dados do cartão não passam pelo nosso site. Os planos com prazo não renovam sozinhos: ao terminar, você escolhe se quer comprar de novo, e o novo prazo soma ao que restava.</p>`;
+    +`<p class=nota>${MODO=='pix'?'O pagamento é feito por Pix. Depois de pagar, toque em Já paguei: o acesso é liberado assim que o pagamento for conferido. ':'O pagamento por Pix, cartão ou boleto é feito no ambiente seguro do Mercado Pago, e os dados do cartão não passam pelo nosso site. '}Os planos com prazo não renovam sozinhos: ao terminar, você escolhe se quer comprar de novo, e o novo prazo soma ao que restava.</p>`;
 };
 async function config(){
   app.innerHTML='<h1>Configurações</h1><p class=mut>Carregando…</p>';
@@ -384,6 +385,22 @@ async function config(){
   $('#cfX').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='meus-dados-simulados.json';a.click()};
   $('#cfH').onclick=()=>{if(confirm('Apagar todo o histórico de simulados? Isso não pode ser desfeito.')){S.hist=[];save();config()}};
   $('#cfR').onclick=()=>{if(confirm('Apagar todas as redações salvas? Isso não pode ser desfeito.')){S.red=[];save();config()}};
+}
+
+/* ---------- Administrador: conferir pagamentos Pix ---------- */
+async function adminView(todos){
+  app.innerHTML='<h1>Pagamentos Pix</h1><p class=mut>Carregando…</p>';
+  let L;try{L=await api('/api/admin/pendentes'+(todos===true?'?todos=1':''))}catch(e){app.innerHTML='<h1>Pagamentos Pix</h1><p class=mut>'+esc(e.message)+'</p>';return}
+  app.innerHTML=`<h1>Pagamentos Pix</h1><p class=mut>Confira no app do banco se o Pix chegou antes de aprovar. ${todos===true?'Mostrando também quem ainda não avisou.':'Mostrando quem já tocou em Já paguei.'}</p>
+  <div class=row style="margin:0 0 8px"><button onclick="adminView(${todos===true?'false':'true'})">${todos===true?'Só quem avisou':'Ver todos os pendentes'}</button><button onclick="adminView(${todos===true})">Atualizar</button></div>`+
+  (L.length?L.map(r=>`<section class=card><b>${esc(r.nome)}</b> <span class=mut>${esc(r.email)}</span>
+    <p style="margin:6px 0">${esc(r.plano)} · <b>${BRL(r.valor)}</b></p>
+    <p class=mut>${r.avisou_em?'Avisou em '+dt(r.avisou_em+'Z')+(r.pagador?' · nome no Pix: '+esc(r.pagador):''):'Ainda não avisou que pagou'}</p>
+    <div class=row><button class=pri onclick="adminDec(${r.id},'aprovar',${todos===true})">Aprovar e liberar</button><button onclick="adminDec(${r.id},'recusar',${todos===true})">Recusar</button></div></section>`).join(''):'<p class=mut>Nenhum pagamento para conferir agora.</p>');
+}
+async function adminDec(id,acao,todos){
+  if(!confirm(acao=='aprovar'?'O Pix já caiu na sua conta? Isso libera o acesso do aluno.':'Recusar este pedido?'))return;
+  try{await api('/api/admin/'+acao,'POST',{id});adminView(todos)}catch(e){alert(e.message)}
 }
 
 // Sem login, em vez da landing antiga do auth.js, volta para a página inicial nova.

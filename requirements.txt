@@ -4,3 +4,4 @@ pymysql
 cryptography
 pyjwt
 requests
+segno
