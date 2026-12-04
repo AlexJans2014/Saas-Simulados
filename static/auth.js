@@ -8,14 +8,14 @@ async function api(url,m='GET',b){
   return j;
 }
 function syncUp(){clearTimeout(tsync);if(TOKEN)tsync=setTimeout(()=>api('/api/estado','PUT',{dados:S}).catch(()=>{}),800)}
-function nav(on){$('#nav').style.display=on?'flex':'none';$('#usr').style.display=on?'flex':'none'}
+function nav(on){document.body.classList.toggle('logado',!!on);if(!on&&typeof setMenu=='function')setMenu(false)}
 function logout(){
   TOKEN=null;localStorage.removeItem('sim.token');localStorage.removeItem(KEY);
   clearInterval(tm);clearInterval(rt);Object.assign(S,NOVO());R=null;ASS=false;INFO={};window.EXTRA=[];landing();
 }
 function landing(){
   nav(false);
-  app.innerHTML=`<section style="padding:32px 0 8px"><h1 style="font-size:36px;max-width:620px">Treine para o concurso como se fosse a prova.</h1>
+  app.innerHTML=`<section style="padding:32px 0 8px"><h1 style="font-size:clamp(26px,7vw,36px);max-width:620px">Treine para o concurso como se fosse a prova.</h1>
   <p style="font-size:18px;max-width:560px">Simulados de 50 questões no estilo Cebraspe para Analista Legislativo e Tribunal de Justiça, com correção na hora, gabaritos e redação.</p>
   <div class=row><button class=pri onclick="authView('cad')">Criar conta grátis</button><button onclick="authView('login')">Entrar</button></div></section>
   <div class=grid>${[['Provas completas','50 questões por prova, separadas entre Cebraspe e Tribunal de Justiça.'],['Correção rápida','Veja o gabarito comentado assim que responder, ou corrija tudo no final.'],['Redação','Cronômetro, contador de linhas e cálculo da nota.'],['Tudo na sua conta','Histórico, gabaritos e redações salvos para acessar de qualquer aparelho.']].map(f=>`<section class=card><b>${f[0]}</b><p class=mut>${f[1]}</p></section>`).join('')}</div>`;

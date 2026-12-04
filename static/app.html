@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Simulados Cebraspe – Legislativo e Tribunal de Justiça</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f2044'/%3E%3Crect x='14' y='10' width='34' height='43' rx='5' fill='%23fff'/%3E%3Ccircle cx='45' cy='45' r='14' fill='%2316a34a' stroke='%230f2044' stroke-width='3.5'/%3E%3Cpath d='M38.5 45.5l4.5 4.5 8.5-9.5' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,17 +12,43 @@
 :root[data-theme="dark"]{--ink:#eef2fb;--paper:#0a1429;--card:#121f3d;--line:#243357;--ok:#4ade80;--okbg:#0f3a24;--bad:#f87171;--badbg:#3f1517;--mut:#9aa8c9;--soft:#1a2a4d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
-header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 20px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:700 20px Fraunces,Georgia,serif;cursor:pointer}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-wrap:break-word}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left))}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Fraunces,Georgia,serif;cursor:pointer;white-space:nowrap;min-width:0;order:0;margin-right:auto}
 .logo em{font-style:normal;color:#4ade80}
-#usr{font-size:14px;color:#c4cee6}
+#usr{display:none;align-items:center;gap:10px;font-size:14px;color:#c4cee6;order:2}
 #usr span{background:#1a3366;padding:5px 12px;border-radius:99px}
-nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+header #usr button{background:transparent;border:1px solid #2f4478;color:#fff;border-radius:8px;padding:5px 12px;font-size:14px}
+.ibtn{display:none;place-items:center;width:42px;height:42px;padding:0;border-radius:10px;background:transparent;border:1px solid transparent;color:#fff;flex:none}
+.ibtn:hover{background:#1a3366;border-color:transparent}
+.ibtn.on{background:var(--acc)}
+.ibtn svg{width:22px;height:22px;display:block}
+#cfg{order:3}#burger{order:4}
+#burger .l{transition:transform .2s,opacity .2s;transform-box:fill-box;transform-origin:center}
+header.open #burger .l1{transform:translateY(6px) rotate(45deg)}
+header.open #burger .l2{opacity:0}
+header.open #burger .l3{transform:translateY(-6px) rotate(-45deg)}
+#nav{display:none;gap:4px;order:1;flex:1 1 auto;min-width:0;overflow-x:auto;padding-bottom:2px}
 nav button{background:none;border:0;color:#c4cee6;padding:8px 14px;border-radius:8px;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
 nav button:hover{background:#1a3366;color:#fff}
 nav button.on{background:var(--acc);color:#fff}
-header #usr button{background:transparent;border:1px solid #2f4478;color:#fff;border-radius:8px;padding:5px 12px;font-size:14px}
+.mob-only{display:none}
+body.logado #usr{display:flex}
+body.logado #cfg{display:grid}
+body.logado #nav{display:flex}
+#scrim{display:none;position:fixed;inset:0;background:rgba(10,20,41,.55);z-index:15}
+@media(max-width:900px){
+  header{flex-wrap:nowrap;gap:4px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .logo{font-size:18px}
+  body.logado #usr{display:none}
+  body.logado #burger{display:grid}
+  body.logado #nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;padding:8px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left));background:var(--navy);border-top:1px solid #243357;box-shadow:0 16px 30px rgba(0,0,0,.4);max-height:calc(100dvh - var(--hh,58px));overflow-y:auto;overflow-x:hidden}
+  body.logado header.open #nav{display:flex}
+  header.open+#scrim{display:block}
+  nav button{width:100%;text-align:left;padding:13px 14px;font-size:16px}
+  nav .mob-only{display:block;margin-top:6px;border-top:1px solid #243357;border-radius:0 0 8px 8px;color:#fca5a5}
+}
+@media(max-width:340px){.logo{font-size:16px;gap:8px}.logo svg{width:28px;height:28px}}
 main{max-width:920px;margin:0 auto;padding:28px 18px 72px}
 h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:.2em 0 .5em}
 h1{font-size:clamp(26px,4vw,34px)}h2{font-size:21px;margin-top:1.4em}
@@ -44,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ce .bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .fb{margin:.9em 0 0;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px}
 .okt{background:var(--okbg)}.badt{background:var(--badbg)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;position:sticky;top:58px;background:var(--paper);padding:10px 0 8px;z-index:2}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;position:sticky;top:var(--hh,58px);background:var(--paper);padding:10px 0 8px;z-index:2}
 .bar h2{margin:0;font-size:18px}
 .prog{flex-basis:100%;height:6px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .clock{font:700 20px Fraunces,serif;font-variant-numeric:tabular-nums;background:var(--navy);color:#fff;padding:4px 14px;border-radius:99px}
@@ -53,7 +79,7 @@ label{display:block;font-size:14px;color:var(--mut);margin:10px 0}
 input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:var(--card)}
 textarea{min-height:300px;font:400 16px/1.7 Figtree,sans-serif;background:var(--card)}
 .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}.chk input{width:auto;margin:0;accent-color:var(--acc)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 details{border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:700}.sub{padding:12px 0;border-top:1px solid var(--line)}
@@ -64,7 +90,7 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px}
 .sub-st.off{background:var(--navy);color:#fff}.sub-st.off span{color:#c4cee6}
 .sub-st b{display:block;font-size:17px}
 .sub-st .ic{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin-top:22px}
 .plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 20px 20px}
 .plan.hl{border:2px solid var(--acc);box-shadow:0 8px 24px rgba(22,163,74,.15)}
 .plan h3{font:700 19px Fraunces,Georgia,serif;margin:0}
@@ -75,27 +101,44 @@ code{background:var(--soft);padding:2px 6px;border-radius:6px}
 .plan li{padding:5px 0 5px 24px;position:relative}.plan li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
 .plan button{margin-top:auto;width:100%}
 .nota{color:var(--mut);font-size:13px;margin-top:22px;max-width:70ch}
-@media(max-width:560px){.hero{padding:20px}.ce button{flex:1}}
+@media(max-width:560px){
+  main{padding:18px 14px 64px}
+  .card{padding:15px 16px;border-radius:12px}
+  .hero{padding:20px}
+  .hero .chk{display:flex}
+  button{min-height:44px}
+  .ce button{flex:1;min-width:0}
+  .row>button{flex:1 1 auto}
+  .bar h2{font-size:16px;flex:1 1 55%}
+  .clock{font-size:18px;padding:4px 12px}
+  .q{font-size:16px}
+  .big{font-size:32px}
+  .sub-st{padding:14px 16px;gap:12px}
+  textarea{min-height:240px}
+}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .spin{width:36px;height:36px;border:4px solid #2f4478;border-top-color:#4ade80;border-radius:50%;margin:0 auto 18px;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{header,.row,.bar button{display:none}body{background:#fff}.card{break-inside:avoid}}
+@media print{header,#scrim,.row,.bar button{display:none}body{background:#fff}.card{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo" onclick="location.href='/?inicio'" title="Voltar ao início"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1a3366" stroke="#fff" stroke-width="3"/><rect x="14" y="10" width="34" height="43" rx="5" fill="#fff"/><rect x="20" y="19" width="22" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="27" width="15" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="35" width="10" height="3.5" rx="1.75" fill="#0f2044"/><circle cx="45" cy="45" r="14" fill="#16a34a" stroke="#1a3366" stroke-width="3.5"/><path d="M38.5 45.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simulados <em>Cebraspe</em></span></div>
-  <div id="usr" style="display:none;gap:10px;align-items:center;color:#c9d3ea"><span id="un"></span><button onclick="logout()" style="padding:6px 12px">Sair</button></div>
-  <nav id="nav">
+  <div id="usr"><span id="un"></span><button onclick="logout()" style="padding:6px 12px">Sair</button></div>
+  <button class="ibtn" id="cfg" data-v="config" aria-label="Configurações" title="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <button class="ibtn" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l l1" d="M4 6h16"/><path class="l l2" d="M4 12h16"/><path class="l l3" d="M4 18h16"/></svg></button>
+  <nav id="nav" aria-label="Menu principal">
     <button data-v="home">Simulados</button>
     <button data-v="red">Redação</button>
     <button data-v="gabs">Gabaritos</button>
     <button data-v="hist">Histórico</button>
     <button data-v="imp">Importar prova</button>
     <button data-v="planos">Assinatura</button>
-    <button data-v="config">Configurações</button>
+    <button class="mob-only" onclick="logout()">Sair</button>
   </nav>
 </header>
+<div id="scrim"></div>
 <main id="app"></main>
 
 <script src="auth.js"></script>
@@ -153,11 +196,19 @@ let R=null,tm=null,rt=null;
 
 function go(v,x){
   clearInterval(tm);clearInterval(rt);
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+  document.querySelectorAll('header [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));setMenu(false);
   if(!bloqueia(v))({home,red,gabs,hist,imp,planos,config,gab:()=>gab(x)})[v]();scrollTo(0,0);
   const im=$('#imm');if(im&&PREF.imm)im.checked=true;
 }
-$('#nav').onclick=e=>{if(e.target.dataset.v)go(e.target.dataset.v)};
+const hd=$('header');
+function setMenu(o){hd.classList.toggle('open',o);const b=$('#burger');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
+hd.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)});
+$('#burger').onclick=()=>setMenu(!hd.classList.contains('open'));
+$('#scrim').onclick=()=>setMenu(false);
+addEventListener('keydown',e=>{if(e.key=='Escape')setMenu(false)});
+matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+const syncHH=()=>document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');
+if(window.ResizeObserver)new ResizeObserver(syncHH).observe(hd);syncHH();
 
 /* ---------- Simulados ---------- */
 function home(){
@@ -341,7 +392,6 @@ if(typeof boot!=='function'){
   app.innerHTML='<section class=card><h2>Não foi possível carregar o sistema</h2><p>O arquivo auth.js não foi encontrado. Ele precisa estar na mesma pasta do app.html.</p></section>';
 }else{
   let nm='';try{const o=JSON.parse(localStorage.getItem('sim.nome')||'{}');if(o.t&&o.t===localStorage.getItem('sim.token'))nm=o.n||''}catch(e){}
-  $('#nav').style.display='none';$('#usr').style.display='none';
   app.innerHTML=`<div class=hero style="text-align:center;padding:52px 24px"><div class=spin></div><h1>Olá${nm?', '+esc(nm):''}! Seja bem-vindo.</h1><p style="margin:0 auto">Estamos preparando tudo para você…</p><p id=slow style="margin:12px auto 0;font-size:14px"></p></div>`;
   setTimeout(()=>{const e=$('#slow');if(e)e.textContent='O servidor está acordando e pode levar alguns segundos. Já já abre.'},6000);
   boot().then(()=>{const n=$('#un').textContent,t=localStorage.getItem('sim.token');if(n&&t)try{localStorage.setItem('sim.nome',JSON.stringify({t,n}))}catch(e){}});

@@ -90,7 +90,7 @@ details p{margin:0 0 15px;color:var(--mut)}
 footer{background:var(--navy);color:#8d9bc0;font-size:13px;text-align:center;padding:0 0 28px}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 @media(max-width:860px){.hero .wrap,.essay,.panel.on{grid-template-columns:1fr}.stats .grid,.feat,.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}nav a:not(.btn){display:none}}
-@media(max-width:480px){.stats .grid,.feat,.steps{grid-template-columns:1fr}}
+@media(max-width:480px){.feat,.steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 dialog{border:0;border-radius:14px;padding:26px;width:min(400px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -102,12 +102,37 @@ dialog .btn{width:100%;margin-top:16px}
 .lk{background:none;border:0;color:var(--navy2);font:600 14px Figtree,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
 @media (prefers-color-scheme:dark){.lk{color:#86efac}}
 .err{color:var(--bad);font-size:14px;margin-top:10px;min-height:20px}
+.hero .wrap>*{min-width:0}
+.demo .q{color:var(--ink);max-width:none}
+header .wrap>*{min-width:0}
+dialog{max-height:calc(100dvh - 32px);overflow-y:auto}
+@media(max-width:860px){.hero{padding:44px 0 80px}section{padding:52px 0}.final{padding:48px 0}}
+@media(max-width:560px){
+ .wrap{padding:0 16px}
+ header .wrap{height:56px;gap:8px}
+ .logo{font-size:17px}
+ nav{gap:8px}
+ #navauth{gap:6px!important}
+ .hi{display:none}
+ .btn.sm{padding:7px 11px;font-size:13px;white-space:nowrap}
+ .lg1{display:none}
+ .hero{padding:36px 0 76px}
+ .cta .btn{flex:1 1 100%;text-align:center}
+ .demo{padding:18px}
+ .tabs{display:flex;width:100%}
+ .tabs button{flex:1;padding:9px 6px;font-size:14px}
+ .stat{padding:14px 8px}.stat b{font-size:28px}
+ .box{padding:18px}
+ .essay .box{padding:16px}
+ dialog{padding:20px}
+}
+@media(max-width:350px){.lgt{display:none}}
 .x{float:right;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--mut)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<a class="logo" href="#topo" style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1a3366" stroke="#fff" stroke-width="3"/><rect x="14" y="10" width="34" height="43" rx="5" fill="#fff"/><rect x="20" y="19" width="22" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="27" width="15" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="35" width="10" height="3.5" rx="1.75" fill="#0f2044"/><circle cx="45" cy="45" r="14" fill="#16a34a" stroke="#1a3366" stroke-width="3.5"/><path d="M38.5 45.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simulados <span style="color:#4ade80">Cebraspe</span></span></a>
+<a class="logo" href="#topo" style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1a3366" stroke="#fff" stroke-width="3"/><rect x="14" y="10" width="34" height="43" rx="5" fill="#fff"/><rect x="20" y="19" width="22" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="27" width="15" height="3.5" rx="1.75" fill="#0f2044"/><rect x="20" y="35" width="10" height="3.5" rx="1.75" fill="#0f2044"/><circle cx="45" cy="45" r="14" fill="#16a34a" stroke="#1a3366" stroke-width="3.5"/><path d="M38.5 45.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lgt"><span class="lg1">Simulados </span><span style="color:#4ade80">Cebraspe</span></span></a>
 <nav><a href="#provas">Provas</a><a href="#redacao">Redação</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a><span id="navauth" style="display:flex;gap:8px;align-items:center"></span></nav>
 </div></header>
 
@@ -288,11 +313,11 @@ $("fm").onsubmit=async e=>{e.preventDefault();const er=$("er"),go=$("go");er.sty
  }catch(x){er.textContent=x.message==="Failed to fetch"?"Sem conexão com o servidor. Tente de novo.":x.message}
  go.disabled=false};
 function nav(){const n=$("navauth"),h=$("heroCta");
- if(user){n.innerHTML='<span style="font-size:14px">Olá, '+esc(user.nome.split(" ")[0])+'</span><button class="btn sm" id="sair">Sair</button>';
+ if(user){n.innerHTML='<span class="hi" style="font-size:14px">Olá, '+esc(user.nome.split(" ")[0])+'</span><button class="btn sm" id="sair">Sair</button>';
   $("sair").insertAdjacentHTML("beforebegin",'<a class="btn sm n" href="/app.html">Abrir simulados</a>');$("sair").onclick=()=>{setTk("");try{localStorage.removeItem("simulados.v1")}catch(e){}user=null;sub=null;boot()};
   h.innerHTML='<a class="btn g" href="/app.html">Abrir simulados</a>'+(sub&&sub.ativa?'':'<a class="btn n" href="#planos">Ver planos</a>');
   $("finalCta").outerHTML='<a class="btn g" id="finalCta" href="#planos">Ver planos</a>';
- }else{n.innerHTML='<button class="btn sm" data-open="login">Entrar</button><button class="btn g sm" data-open="cadastro">Criar conta grátis</button>';
+ }else{n.innerHTML='<button class="btn sm" data-open="login">Entrar</button><button class="btn g sm" data-open="cadastro">Criar conta</button>';
   h.innerHTML='<button class="btn g" data-open="cadastro">Criar conta grátis</button><button class="btn n" data-open="login">Entrar</button>';
   $("finalCta").outerHTML='<button class="btn g" data-open="cadastro" id="finalCta">Criar conta grátis</button>'}}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
